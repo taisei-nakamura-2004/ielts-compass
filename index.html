@@ -809,7 +809,7 @@
             <select id="modelModeSelect" class="select">
               <option value="auto">おまかせ高精度オート（gemini-3.8-flash 優先 → gemini-3.5-flash-lite 自動切替）</option>
               <option value="gemini-3.8-flash">gemini-3.8-flash（高精度メイン）</option>
-              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite（高速・制限緩和）</option>
+              <option value="gemini-3.5-flash-lite" selected>gemini-3.5-flash-lite（高速・制限緩和）</option>
               <option value="gemini-2.5-flash">gemini-2.5-flash（互換）</option>
               <option value="gemini-2.5-pro">gemini-2.5-pro（互換）</option>
               <option value="custom">手動モデル名入力（custom）</option>
@@ -1423,6 +1423,7 @@
 | Reading | **7.5** | 33〜34問（計33問目安） | P1(13問): **12問** / P2(13問): **11問** / P3(14問): **10問** |
 | Listening | **8.0** | 35〜36問（計35問目安） | S1(10問): **10問** / S2(10問): **9問** / S3(10問): **8問** / S4(10問): **8問** |
 
+
 - **構造診断・ペルソナ**【確認済】【推定】：タイプ6「OA釣り上げ型」＋タイプ2「L・S強者」。本人は「OAは足りている」と認識しているが、早稲田SILSは7.5必須であり、さらに筆記試験ではR・Wが問われる。最大の穴は **W 6.0（Task1時間超過＋型未習得）** と **R 7.0（本文逐語訳＋専用語彙不足）**。
 - **重点技能分岐**【推定】：2技能集中型（平日毎日 **R・W** に時間集中投下、**L・S** は維持・土曜模試・昼休み）。語彙は毎日必須。
 
@@ -2002,7 +2003,7 @@
           }
         } catch (err) {
           if (err.name === "AbortError") throw err;
-          if (err.status === 400 || err.status === 403 || err.status === 404 || err.status === 429) {
+          if (err.status) {
             throw err;
           }
         }
@@ -2047,15 +2048,46 @@
         }
 
         // Auto mode: gemini-3.8-flash -> gemini-3.5-flash-lite
-        try {
-          return await streamGemini("gemini-3.8-flash", key, prompt, onChunk, signal);
-        } catch (err) {
-          if (err.name === "AbortError") throw err;
-          if (err.status === 429 || err.status === 404 || err.status === 503) {
-            toast("3.8-flashの制限/混雑を検知 → 高速な gemini-3.5-flash-lite へ自動切替します", "info");
-            return await streamGemini("gemini-3.5-flash-lite", key, prompt, onChunk, signal);
+        const autoCtrl = new AbortController();
+        let timedOut = false;
+        let gotFirstChunk = false;
+        const onUserAbort = () => autoCtrl.abort();
+        if (signal) {
+          if (signal.aborted) {
+            const abortErr = new Error("Aborted");
+            abortErr.name = "AbortError";
+            throw abortErr;
           }
-          throw err;
+          signal.addEventListener("abort", onUserAbort, { once: true });
+        }
+        const timer = setTimeout(() => {
+          if (!gotFirstChunk) {
+            timedOut = true;
+            autoCtrl.abort();
+          }
+        }, 20000);
+        try {
+          return await streamGemini(
+            "gemini-3.8-flash",
+            key,
+            prompt,
+            (chunk) => {
+              if (!gotFirstChunk) {
+                gotFirstChunk = true;
+                clearTimeout(timer);
+              }
+              onChunk(chunk);
+            },
+            autoCtrl.signal
+          );
+        } catch (err) {
+          if ((signal && signal.aborted) || (err && err.name === "AbortError" && !timedOut)) throw err;
+          toast("gemini-3.8-flashのエラー/応答遅延を検知 → 高速な gemini-3.5-flash-lite へ自動切替します", "info");
+          onChunk("");
+          return await streamGemini("gemini-3.5-flash-lite", key, prompt, onChunk, signal);
+        } finally {
+          clearTimeout(timer);
+          if (signal) signal.removeEventListener("abort", onUserAbort);
         }
       }
 
@@ -2608,7 +2640,7 @@ ${log}
         el.apiStatusDot.classList.toggle("connected", Boolean(k));
         el.apiDrawer.classList.toggle("hidden", Boolean(k));
 
-        const mode = localStorage.getItem(STORE_KEY_MODEL) || "auto";
+        const mode = localStorage.getItem(STORE_KEY_MODEL) || "gemini-3.5-flash-lite";
         el.modelModeSelect.value = mode;
         el.customModelInput.classList.toggle("hidden", mode !== "custom");
         el.customModelInput.value = localStorage.getItem(STORE_KEY_CUSTOM_MODEL) || "";
