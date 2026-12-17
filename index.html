@@ -1,0 +1,2841 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta id="ic-embedded-key" name="ic-embedded-key" content="" />
+  <title>IELTS Compass｜国際系総合型選抜 IELTS戦略設計・伴走システム</title>
+  <style>
+    /* ==========================================================================
+       Pure Inline CSS - Zero External CDNs (Works Offline & file://)
+       ========================================================================== */
+    :root {
+      --bg-app: #f3f6fa;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-input: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border: #cbd5e1;
+      --border-subtle: #e2e8f0;
+      --primary: #1e40af;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --teal: #0f766e;
+      --teal-hover: #0d9488;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --amber: #b45309;
+      --amber-hover: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fcd34d;
+      --danger: #991b1b;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --success: #065f46;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.1);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    html.dark {
+      --bg-app: #0b1120;
+      --bg-card: #111827;
+      --bg-subtle: #1e293b;
+      --bg-input: #0f172a;
+      --text-main: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-light: #94a3b8;
+      --border: #334155;
+      --border-subtle: #1f2937;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.15);
+      --primary-border: rgba(59, 130, 246, 0.4);
+      --teal: #14b8a6;
+      --teal-hover: #2dd4bf;
+      --teal-soft: rgba(20, 184, 166, 0.14);
+      --teal-border: rgba(20, 184, 166, 0.35);
+      --amber: #f59e0b;
+      --amber-hover: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.35);
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --danger-border: rgba(239, 68, 68, 0.35);
+      --success: #34d399;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --success-border: rgba(16, 185, 129, 0.35);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.6;
+      font-size: 13.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Header */
+    .app-header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1e40af, #0f766e);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 15px;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text-main);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .nav-tabs {
+      display: flex;
+      background: var(--bg-subtle);
+      padding: 3px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      gap: 3px;
+    }
+
+    .nav-tab {
+      padding: 7px 14px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 12.5px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-tab.active {
+      background: var(--bg-card);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Buttons & Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      border-color: var(--text-light);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 11.5px;
+      border-radius: 6px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+    }
+    .btn-teal:hover:not(:disabled) {
+      background: var(--teal-hover);
+      border-color: var(--teal-hover);
+    }
+
+    .btn-danger-outline {
+      color: var(--danger);
+      border-color: var(--danger-border);
+      background: var(--danger-soft);
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-family: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .textarea {
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94a3b8;
+      display: inline-block;
+    }
+    .status-dot.connected {
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    }
+
+    /* Collapsible API Drawer */
+    .api-drawer {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 18px;
+    }
+
+    .api-drawer-inner {
+      max-width: 1500px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .api-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1.2fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    @media (max-width: 960px) {
+      .api-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Layout Container & 2-Pane Workspace */
+    .container {
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 16px 18px 40px;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 510px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 1100px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 9px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 9px; margin-bottom: 9px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(4, 1fr) 1.15fr; gap: 7px; align-items: end; }
+
+    @media (max-width: 520px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .grid-5 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Alert Banners */
+    .alert {
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      margin-top: 8px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .alert-info { background: var(--primary-soft); border: 1px solid var(--primary-border); color: var(--primary); }
+    .alert-warn { background: var(--amber-soft); border: 1px solid var(--amber-border); color: var(--amber); }
+    .alert-danger { background: var(--danger-soft); border: 1px solid var(--danger-border); color: var(--danger); }
+    .alert-success { background: var(--success-soft); border: 1px solid var(--success-border); color: var(--success); }
+
+    /* Score Engine Box */
+    .score-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-top: 8px;
+    }
+
+    .oa-pill {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: 7px;
+      padding: 4px 6px;
+      text-align: center;
+    }
+    .oa-pill-label { font-size: 10px; font-weight: 700; color: var(--primary); display: block; }
+    .oa-pill-val { font-size: 16px; font-weight: 900; color: var(--primary); }
+
+    .part-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    @media (max-width: 520px) { .part-grid { grid-template-columns: 1fr; } }
+
+    .part-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .part-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+    .part-total-badge {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid var(--teal-border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 4px; }
+    .chip {
+      font-size: 10.5px;
+      font-weight: 600;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    /* Conversion Reference Table */
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      margin-top: 8px;
+    }
+    .ref-table th, .ref-table td {
+      border: 1px solid var(--border);
+      padding: 4px 6px;
+      text-align: center;
+    }
+    .ref-table th { background: var(--bg-card); font-weight: 800; }
+
+    /* LINE Templates */
+    .tpl-tabs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+    .tpl-tab {
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .tpl-tab.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+    .tpl-pre {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 9px;
+      font-size: 11.5px;
+      white-space: pre-wrap;
+      max-height: 150px;
+      overflow-y: auto;
+      color: var(--text-muted);
+      font-family: inherit;
+    }
+
+    /* Step 1 / 2 / 3 AI Action Buttons */
+    .step-btn-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .step-action-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 10px;
+      color: #ffffff;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+    .step-action-btn:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+    .step-action-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-step1 { background: linear-gradient(135deg, #1e40af, #2563eb); }
+    .btn-step2 { background: linear-gradient(135deg, #0f766e, #0d9488); }
+    .btn-step3 { background: linear-gradient(135deg, #b45309, #d97706); }
+    .step-btn-title { font-size: 13px; font-weight: 800; display: block; }
+    .step-btn-sub { font-size: 11px; opacity: 0.92; display: block; margin-top: 1px; }
+
+    /* Right Pane: Document Output */
+    .output-card {
+      min-height: 760px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .history-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 10px;
+      padding: 6px 8px;
+      background: var(--bg-subtle);
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .history-pill {
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .history-pill.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+
+    .empty-state {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 48px 20px;
+      border: 2px dashed var(--border-subtle);
+      border-radius: 12px;
+      color: var(--text-light);
+    }
+    .empty-state h3 { font-size: 16px; color: var(--text-main); margin-bottom: 8px; }
+    .empty-state p { font-size: 12.5px; max-width: 500px; margin-bottom: 16px; }
+
+    /* Rendered Markdown Typography */
+    .md-output {
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+    .md-output h1 {
+      font-size: 19px;
+      font-weight: 800;
+      margin: 20px 0 10px;
+      padding: 9px 13px;
+      background: var(--primary-soft);
+      border-left: 5px solid var(--primary);
+      border-radius: 6px;
+      color: var(--primary);
+    }
+    .md-output h1:first-child { margin-top: 0; }
+    .md-output h2 {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 18px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 2px solid var(--border-subtle);
+    }
+    .md-output h3 {
+      font-size: 14px;
+      font-weight: 800;
+      margin: 13px 0 5px;
+      color: var(--teal);
+    }
+    .md-output p { margin-bottom: 9px; }
+    .md-output ul, .md-output ol { margin: 6px 0 12px 22px; }
+    .md-output li { margin-bottom: 4px; }
+    .md-output blockquote {
+      margin: 10px 0;
+      padding: 9px 13px;
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--teal);
+      border-radius: 0 7px 7px 0;
+      color: var(--text-muted);
+    }
+    .md-output code {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .md-output a { color: var(--primary); text-decoration: underline; font-weight: 600; }
+    .md-output hr { border: none; border-top: 2px dashed var(--border); margin: 22px 0; }
+    .md-output table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 12px;
+      display: block;
+      overflow-x: auto;
+    }
+    .md-output th {
+      background: var(--bg-subtle);
+      font-weight: 800;
+      text-align: left;
+      padding: 8px 9px;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .md-output td {
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .lbl-tag {
+      display: inline-block;
+      padding: 0 5px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 800;
+      margin: 0 1px;
+    }
+    .lbl-ok { background: var(--success-soft); color: var(--success); border: 1px solid var(--success-border); }
+    .lbl-est { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); }
+    .lbl-chk { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+    .lbl-mis { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-border); }
+
+    /* Dashboard */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 800px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-label { font-size: 11.5px; font-weight: 700; color: var(--text-light); }
+    .kpi-val { font-size: 26px; font-weight: 900; margin-top: 3px; }
+
+    .table-wrap { overflow-x: auto; }
+    .dash-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .dash-table th {
+      background: var(--bg-subtle);
+      padding: 10px;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .dash-table td { padding: 10px; border-bottom: 1px solid var(--border-subtle); vertical-align: middle; }
+    .dash-table tr:hover td { background: var(--bg-subtle); }
+
+    .progress-track { width: 100px; height: 7px; background: var(--border-subtle); border-radius: 99px; overflow: hidden; margin-top: 4px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--teal)); border-radius: 99px; }
+
+    .skill-badges { display: flex; gap: 3px; flex-wrap: wrap; }
+    .skill-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    /* Toasts & Custom Modal */
+    .toast-wrap {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .toast {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      max-width: 380px;
+    }
+    .toast.success { border-left: 4px solid #10b981; }
+    .toast.error { border-left: 4px solid #ef4444; }
+    .toast.info { border-left: 4px solid #3b82f6; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      max-width: 460px;
+      width: 100%;
+      box-shadow: var(--shadow-md);
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <!-- ======================================================================
+       Header & Navigation
+       ====================================================================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">IC</div>
+        <div>
+          <div class="brand-title">IELTS Compass</div>
+          <div class="brand-sub">国際系総合型選抜 IELTS戦略設計・伴走システム（2026年12月最新版）</div>
+        </div>
+      </div>
+
+      <div class="nav-tabs" role="tablist">
+        <button id="tabWorkspaceBtn" class="nav-tab active" type="button">🧭 個別指導ワークスペース</button>
+        <button id="tabDashboardBtn" class="nav-tab" type="button">📊 全体ダッシュボード (<span id="studentCountBadge">0</span>)</button>
+      </div>
+
+      <div class="header-actions">
+        <button id="loadSampleBtn" class="btn btn-sm" type="button">✨ サンプル生徒データ読込</button>
+        <button id="openShareModalBtn" class="btn btn-sm" type="button">📤 配布用HTML保存</button>
+        <button id="toggleApiDrawerBtn" class="btn btn-sm" type="button">
+          <span id="apiStatusDot" class="status-dot"></span>
+          <span>AI接続設定</span>
+        </button>
+        <button id="toggleThemeBtn" class="btn btn-sm" type="button" title="ライト/ダークモード切替">🌓 テーマ</button>
+      </div>
+    </div>
+
+    <!-- Collapsible AI Settings Drawer -->
+    <div id="apiDrawer" class="api-drawer hidden">
+      <div class="api-drawer-inner">
+        <div class="api-grid">
+          <div>
+            <label class="label" for="apiKeyInput">Gemini APIキー（Google AI Studio 無料枠・ブラウザ内自動保存）</label>
+            <div style="display:flex; gap:6px;">
+              <input id="apiKeyInput" type="password" class="input" placeholder="AIzaSy... で始まるAPIキーを入力" autocomplete="off" />
+              <button id="toggleKeyVisBtn" class="btn btn-sm" type="button">👁 表示</button>
+            </div>
+          </div>
+          <div>
+            <label class="label" for="modelModeSelect">使用モデル選択</label>
+            <select id="modelModeSelect" class="select">
+              <option value="auto">おまかせ高精度オート（gemini-3.8-flash 優先 → gemini-3.5-flash-lite 自動切替）</option>
+              <option value="gemini-3.8-flash">gemini-3.8-flash（高精度メイン）</option>
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite（高速・制限緩和）</option>
+              <option value="gemini-2.5-flash">gemini-2.5-flash（互換）</option>
+              <option value="gemini-2.5-pro">gemini-2.5-pro（互換）</option>
+              <option value="custom">手動モデル名入力（custom）</option>
+            </select>
+            <input id="customModelInput" type="text" class="input hidden" style="margin-top:6px;" placeholder="例: gemini-3.8-flash" />
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button id="saveApiBtn" class="btn btn-primary" type="button">設定を保存</button>
+            <button id="testApiBtn" class="btn" type="button">接続テスト</button>
+            <button id="copyPresetUrlBtn" class="btn" type="button">🔗 初期設定済みURLをコピー</button>
+          </div>
+        </div>
+        <div class="alert alert-info" style="margin-top:2px;">
+          <span>🔒 <strong>URL引き継ぎの注意：</strong>「初期設定済みURL」にはAPIキーが含まれます。<strong>内部の講師のみに共有</strong>し、SNSや公開ページには貼らないでください。アクセスした瞬間にアドレスバーからキーは自動消去されブラウザに記憶されます。</span>
+        </div>
+        <div class="alert alert-warn" style="margin-top:0;">
+          <span>⚠️ 無料枠API利用のため、LINE回答に本名・学校名・連絡先などの個人特定情報が入っていないか確認してから送信してください（表示名メモはAI送信時に自動マスクされます）。</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       View 1: Workspace (2-Pane)
+       ====================================================================== -->
+  <main id="workspaceView" class="container">
+    <div class="workspace-grid">
+      <!-- LEFT PANE -->
+      <div class="stack">
+        <!-- Card 1: Student Profile & Target Engine -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="num-badge">1</span> 生徒カルテ・目標＆40問パート別正答数設計</div>
+            <div style="display:flex; gap:5px; align-items:center;">
+              <select id="studentQuickSelect" class="select" style="width:auto; max-width:165px; padding:4px 7px; font-size:11.5px;">
+                <option value="">カルテ呼出...</option>
+              </select>
+              <button id="newStudentBtn" class="btn btn-sm" type="button">新規生徒</button>
+              <button id="deleteCurrentBtn" class="btn btn-sm btn-danger-outline" type="button">削除</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label class="label" for="studentIdInput">生徒ID（半角英数字・ハイフン）</label>
+              <input id="studentIdInput" type="text" class="input" placeholder="例: S2026-001" />
+            </div>
+            <div>
+              <label class="label" for="studentMemoInput">表示名メモ（画面管理用・AI送信時自動マスク）</label>
+              <input id="studentMemoInput" type="text" class="input" placeholder="例: 山田花子_高2" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label class="label" for="targetSchoolInput">志望大学・学部・方式</label>
+              <input id="targetSchoolInput" type="text" class="input" placeholder="例: 早稲田大学 SILS / ICU / 上智FLA" />
+            </div>
+            <div>
+              <label class="label" for="deadlineInput">最終期限（デフォルト仮: 2027年6月下旬）</label>
+              <input id="deadlineInput" type="date" class="input" value="2027-06-30" />
+            </div>
+          </div>
+
+          <!-- Waseda SILS 7.5 Auto Alert -->
+          <div id="silsAlertBox" class="alert alert-danger hidden">
+            <div><strong>🚨 早稲田SILS必須：OA 7.5以上【確認済】</strong><br />現在の目標OAが7.5未満です。基準に引き上げますか？</div>
+            <button id="setSils75Btn" class="btn btn-sm btn-primary" type="button">OA 7.5へ切替</button>
+          </div>
+
+          <div class="grid-3" style="margin-top:8px;">
+            <div>
+              <label class="label" for="targetOASelect">目標 OA</label>
+              <select id="targetOASelect" class="select">
+                <option value="6.0">OA 6.0</option>
+                <option value="6.5">OA 6.5</option>
+                <option value="7.0" selected>OA 7.0（標準）</option>
+                <option value="7.5">OA 7.5（SILS必須）</option>
+                <option value="8.0">OA 8.0</option>
+              </select>
+            </div>
+            <div>
+              <label class="label" for="statusSelect">ステータス</label>
+              <select id="statusSelect" class="select">
+                <option value="要確認">要確認</option>
+                <option value="順調">順調</option>
+                <option value="要注意">要注意</option>
+                <option value="エスカレーション">エスカレーション</option>
+              </select>
+            </div>
+            <div>
+              <label class="label" for="eikenInfoInput">基準線（英検・L正答率等）</label>
+              <input id="eikenInfoInput" type="text" class="input" placeholder="例: 準1級 L85%" />
+            </div>
+          </div>
+
+          <!-- Current Scores & Auto Target Skills -->
+          <div class="score-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+              <span style="font-size:11.5px; font-weight:800;">現在スコア（0.5刻み）</span>
+              <span style="font-size:10.5px; color:var(--text-light);">公式丸め（.25→.5 / .75→整数）</span>
+            </div>
+            <div class="grid-5">
+              <div><label class="label" for="curL">L</label><select id="curL" class="select band-sel"></select></div>
+              <div><label class="label" for="curR">R</label><select id="curR" class="select band-sel"></select></div>
+              <div><label class="label" for="curW">W</label><select id="curW" class="select band-sel"></select></div>
+              <div><label class="label" for="curS">S</label><select id="curS" class="select band-sel"></select></div>
+              <div class="oa-pill">
+                <span class="oa-pill-label">現在 OA</span>
+                <span id="curOADisplay" class="oa-pill-val">-</span>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin:10px 0 5px;">
+              <span style="font-size:11.5px; font-weight:800;">技能別目標バンド（手動微調整可）</span>
+              <button id="autoCalcTgtBtn" class="btn btn-sm" type="button" style="padding:2px 8px; font-size:10.5px;">自動算出</button>
+            </div>
+            <div class="grid-5">
+              <div><label class="label" for="tgtL">目標 L</label><select id="tgtL" class="select band-sel"></select></div>
+              <div><label class="label" for="tgtR">目標 R</label><select id="tgtR" class="select band-sel"></select></div>
+              <div><label class="label" for="tgtW">目標 W</label><select id="tgtW" class="select band-sel"></select></div>
+              <div><label class="label" for="tgtS">目標 S</label><select id="tgtS" class="select band-sel"></select></div>
+              <div class="oa-pill" style="background:var(--teal-soft); border-color:var(--teal-border);">
+                <span class="oa-pill-label" style="color:var(--teal);">見込 OA</span>
+                <span id="tgtOADisplay" class="oa-pill-val" style="color:var(--teal);">-</span>
+              </div>
+            </div>
+
+            <!-- 40Q Part-by-Part Breakdown -->
+            <div class="part-grid">
+              <div class="part-card">
+                <div class="part-head">
+                  <span>📖 Reading (40問)</span>
+                  <span id="rRawBadge" class="part-total-badge">-</span>
+                </div>
+                <div id="rPartChips" class="chip-wrap"></div>
+              </div>
+              <div class="part-card">
+                <div class="part-head">
+                  <span>🎧 Listening (40問)</span>
+                  <span id="lRawBadge" class="part-total-badge">-</span>
+                </div>
+                <div id="lPartChips" class="chip-wrap"></div>
+              </div>
+            </div>
+
+            <div style="margin-top:8px;">
+              <button id="toggleRefTableBtn" class="btn btn-sm" type="button" style="width:100%; font-size:11px;">📋 40問素点換算表全体を表示 / 隠す</button>
+              <div id="refTableWrap" class="hidden"></div>
+            </div>
+          </div>
+
+          <!-- Automated Structural Alerts -->
+          <div id="lsHeavyAlert" class="alert alert-warn hidden">
+            <span>⚠️ <strong>L・S先行型リスク警告【確認済】：</strong>L・SがOAを押し上げていますが、国際系の筆記試験ではR・Wが問われるため、OAだけで安心させずR・Wを底上げしてください。</span>
+          </div>
+          <div id="priorityBadgeBox" class="alert alert-info">
+            <span id="priorityBadgeText">🎯 <strong>重点技能分岐：</strong>入力に応じて自動判定します</span>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:11px; color:var(--text-light);">
+            <span id="xunCountInfo">受験可能旬: 計算中...</span>
+            <button id="saveStudentBtn" class="btn btn-primary" type="button">💾 カルテ保存</button>
+          </div>
+        </section>
+
+        <!-- Card 2: LINE Templates -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="num-badge">2</span> LINE質問テンプレート（TPL・1クリックコピー）</div>
+            <button id="copyTplBtn" class="btn btn-sm btn-primary" type="button">📋 コピー</button>
+          </div>
+          <div class="tpl-tabs">
+            <button class="tpl-tab active" type="button" data-tpl="initial">① 初回ヒアリング(A〜G)</button>
+            <button class="tpl-tab" type="button" data-tpl="schedule">② 日割り作成依頼</button>
+            <button class="tpl-tab" type="button" data-tpl="log">③ 実行ログ報告(H)</button>
+          </div>
+          <pre id="tplPreviewBox" class="tpl-pre"></pre>
+        </section>
+
+        <!-- Card 3: Student Texts & Step 1/2/3 AI Triggers -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="num-badge">3</span> 回答・ログ入力 ＆ AI戦略生成</div>
+          </div>
+          <div style="margin-bottom:8px;">
+            <label class="label" for="hearingText">初回ヒアリング回答（第3章 A〜G）</label>
+            <textarea id="hearingText" class="textarea" rows="4" placeholder="LINE回答を貼り付け（本名・高校名・連絡先は除いてください）"></textarea>
+          </div>
+          <div style="margin-bottom:8px;">
+            <label class="label" for="extraText">追加質問への回答・補足メモ</label>
+            <textarea id="extraText" class="textarea" rows="2" placeholder="Step 1の追加質問で回収した回答や講師メモがあれば記入"></textarea>
+          </div>
+          <div>
+            <label class="label" for="logText">2回目以降の実行ログ・成果物・新スコア（第3章 H / Step 3用）</label>
+            <textarea id="logText" class="textarea" rows="3" placeholder="日々の実施内容・正答数・所要時間・新スコア・提出された日割りなど"></textarea>
+          </div>
+
+          <div class="step-btn-list">
+            <button id="runStep1Btn" class="step-action-btn btn-step1" type="button">
+              <div>
+                <span class="step-btn-title">Step 1：不足情報の特定・追加質問を作る</span>
+                <span class="step-btn-sub">事実と主観の分離・ペルソナ推測・最大7問の質問＆LINE文面</span>
+              </div>
+              <span>▶</span>
+            </button>
+            <button id="runStep2Btn" class="step-action-btn btn-step2" type="button">
+              <div>
+                <span class="step-btn-title">Step 2：初回戦略・処方台帳・生徒資料を作る</span>
+                <span class="step-btn-sub">講師用メモ（マイルストーン・7列処方台帳）＋生徒向け資料の2部構成</span>
+              </div>
+              <span>▶</span>
+            </button>
+            <button id="runStep3Btn" class="step-action-btn btn-step3" type="button">
+              <div>
+                <span class="step-btn-title">Step 3：2回目以降の実行確認・追及フォロー</span>
+                <span class="step-btn-sub">処方台帳突合・曖昧サイン検知・追及質問・更新案（最大5回履歴保存）</span>
+              </div>
+              <span>▶</span>
+            </button>
+            <button id="stopStreamBtn" class="btn btn-danger-outline hidden" type="button">⏹ 生成を停止する</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT PANE: Markdown Output & Export -->
+      <section class="card output-card">
+        <div class="card-header">
+          <div class="card-title">
+            <span>📄 出力ドキュメント</span>
+            <span id="outputModeBadge" style="font-size:10.5px; padding:2px 8px; border-radius:99px; background:var(--bg-subtle); color:var(--text-muted); border:1px solid var(--border);">待機中</span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:5px;">
+            <button id="copyGdocBtn" class="btn btn-sm btn-primary" type="button" disabled>📑 Googleドキュメント用にコピー</button>
+            <button id="copyPlainBtn" class="btn btn-sm" type="button" disabled>📝 プレーンコピー</button>
+            <button id="downloadMdBtn" class="btn btn-sm btn-teal" type="button" disabled>⬇️ Markdown保存 (.md)</button>
+          </div>
+        </div>
+
+        <div id="outputHistoryBar" class="history-bar hidden"></div>
+
+        <div id="emptyOutputBox" class="empty-state">
+          <h3>左パネルから生徒情報を入力し、Step 1〜3 を実行してください</h3>
+          <p>第0章〜第13章の指導暗黙知システムプロンプト（復習最優先・3500単語3秒基準・形式別解法・生活テコ入れ・5段構成の声かけ・公式教材URL全収録）に基づき生成します。</p>
+          <button id="emptySampleBtn" class="btn btn-primary" type="button">✨ サンプル生徒（早稲田SILS志望）で動作を体感する</button>
+        </div>
+
+        <div id="mdOutputArea" class="md-output hidden"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ======================================================================
+       View 2: All-Students Dashboard
+       ====================================================================== -->
+  <main id="dashboardView" class="container hidden">
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-label">登録生徒数</div><div id="kpiTotal" class="kpi-val">0名</div></div>
+      <div class="kpi-card"><div class="kpi-label">目標OA到達人数</div><div id="kpiAchieved" class="kpi-val" style="color:var(--teal);">0名</div></div>
+      <div class="kpi-card"><div class="kpi-label">平均 現在OA</div><div id="kpiAvgOA" class="kpi-val">-</div></div>
+      <div class="kpi-card"><div class="kpi-label">要対応・要確認人数</div><div id="kpiAlert" class="kpi-val" style="color:var(--amber);">0名</div></div>
+    </div>
+
+    <section class="card">
+      <div class="card-header">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+          <div class="card-title">📊 生徒ID別 進捗・数値・フォロー管理</div>
+          <input id="dashSearchInput" type="text" class="input" style="width:210px; padding:5px 9px; font-size:12px;" placeholder="🔍 ID・表示名メモ・志望校..." />
+          <select id="dashStatusFilter" class="select" style="width:140px; padding:5px 8px; font-size:12px;">
+            <option value="">全ステータス</option>
+            <option value="順調">順調</option>
+            <option value="要注意">要注意</option>
+            <option value="要確認">要確認</option>
+            <option value="エスカレーション">エスカレーション</option>
+          </select>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button id="exportJsonBtn" class="btn btn-sm" type="button">💾 全生徒データをJSONでバックアップ保存</button>
+          <button id="importJsonBtn" class="btn btn-sm" type="button">📂 JSONから復元</button>
+          <input id="importJsonFile" type="file" accept=".json" class="hidden" />
+          <button id="exportCsvBtn" class="btn btn-sm btn-teal" type="button">📊 全生徒データをCSVで書き出し（BOM付）</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th>生徒ID / 表示名メモ</th>
+              <th>志望校</th>
+              <th>期限</th>
+              <th>現在OA → 目標OA</th>
+              <th>L / R / W / S</th>
+              <th>Step 3履歴</th>
+              <th>ステータス</th>
+              <th>更新日時</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="dashTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast & Custom Modals -->
+  <div id="toastWrap" class="toast-wrap"></div>
+
+  <!-- Generic Confirm Modal -->
+  <div id="confirmModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3 id="confirmTitle" style="font-size:15.5px; font-weight:800; margin-bottom:8px;">確認</h3>
+      <p id="confirmBody" style="font-size:12.5px; color:var(--text-muted); margin-bottom:16px; line-height:1.6;"></p>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button id="confirmCancelBtn" class="btn" type="button">キャンセル</button>
+        <button id="confirmOkBtn" class="btn btn-primary" type="button">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share HTML Export Modal -->
+  <div id="shareModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3 style="font-size:16px; font-weight:800; margin-bottom:8px;">📤 配布用HTML保存（クリーン書き出し）</h3>
+      <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">
+        生徒カルテデータ・入力欄は<strong>一切含めないクリーンなHTMLファイル</strong>として書き出します。
+      </p>
+      <label style="display:flex; align-items:flex-start; gap:8px; background:var(--amber-soft); border:1px solid var(--amber-border); padding:10px; border-radius:8px; font-size:12px; color:var(--amber); cursor:pointer; margin-bottom:14px;">
+        <input id="shareIncludeKeyChk" type="checkbox" style="margin-top:3px;" />
+        <span><strong>現在のGemini APIキーを埋め込む（内部直接配布用）</strong><br />※ 注意：<strong>Public な GitHub 等には絶対にキー付きHTMLをアップロードしないでください。</strong>GitHub Pagesで公開する場合はチェックを外し、公開後に「?key=APIキー」付きURLを内部講師へ共有してください。</span>
+      </label>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button id="shareCancelBtn" class="btn" type="button">キャンセル</button>
+        <button id="shareExportConfirmBtn" class="btn btn-primary" type="button">ダウンロード実行</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JSON Import Mode Modal -->
+  <div id="importModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3 style="font-size:16px; font-weight:800; margin-bottom:8px;">📂 JSONデータの復元方法を選択</h3>
+      <p id="importModalDesc" style="font-size:12.5px; color:var(--text-muted); margin-bottom:16px;"></p>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button id="importMergeBtn" class="btn btn-primary" type="button">統合する（既存カルテを残し、ID一致分だけ更新・新規追加）</button>
+        <button id="importOverwriteBtn" class="btn btn-danger-outline" type="button">すべて上書きする（現在のカルテをJSON内容に置換）</button>
+        <button id="importCancelBtn" class="btn" type="button">キャンセル</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       Pure Vanilla JavaScript
+       ====================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ------------------------------------------------------------------
+         Storage Keys & Constants
+         ------------------------------------------------------------------ */
+      const STORE_KEY_API = "ielts_compass_api_key";
+      const STORE_KEY_MODEL = "ielts_compass_model_mode";
+      const STORE_KEY_CUSTOM_MODEL = "ielts_compass_custom_model";
+      const STORE_KEY_STUDENTS = "ielts_compass_students_v3";
+      const STORE_KEY_THEME = "ielts_compass_theme";
+
+      /* ------------------------------------------------------------------
+         Exact 40-Question Raw Score Conversion Table (User Specification)
+         ------------------------------------------------------------------ */
+      const RAW_TABLE = [
+        { band: 9.0, min: 39, max: 40, mid: 39 },
+        { band: 8.5, min: 37, max: 38, mid: 37 },
+        { band: 8.0, min: 35, max: 36, mid: 35 },
+        { band: 7.5, min: 33, max: 34, mid: 33 },
+        { band: 7.0, min: 30, max: 32, mid: 31 },
+        { band: 6.5, min: 27, max: 29, mid: 28 },
+        { band: 6.0, min: 23, max: 26, mid: 24 },
+        { band: 5.5, min: 19, max: 22, mid: 20 },
+        { band: 5.0, min: 15, max: 18, mid: 16 },
+        { band: 4.5, min: 13, max: 14, mid: 13 },
+        { band: 4.0, min: 10, max: 12, mid: 11 },
+        { band: 3.5, min: 8,  max: 9,  mid: 8  },
+        { band: 3.0, min: 6,  max: 7,  mid: 6  },
+        { band: 2.5, min: 4,  max: 5,  mid: 4  },
+        { band: 2.0, min: 3,  max: 3,  mid: 3  }
+      ];
+
+      /* ------------------------------------------------------------------
+         LINE Question Templates (TPL - Chapter 3 A-H & Chapter 6.3)
+         ------------------------------------------------------------------ */
+      const TPL = {
+        initial: `【IELTS学習戦略設計 初回ヒアリング】
+わかる範囲で教えてね！（まだ不明なところは「不明」でOKです）
+
+■ 生徒ID（※本名は書かずIDだけ送ってね）：
+■ A. 目標：
+・志望大学・学部・入試方式：
+・必要なOA（早稲田SILSは7.5必須）：
+・スコア提出の最終期限：
+
+■ B. スコアと推移：
+・受験回数と形式（Computer / Paper）：
+・最新スコア（OA / L / R / W / S）と過去の推移：
+
+■ C. 基準線：
+・英検準1級などの資格（いつ頃・何の教材で取得？リスニング正答率は何割くらい？）：
+
+■ D. 技能別の失点状況：
+・L：聞こえない状況（速さ・人数）や苦手な形式（地図・選択式・穴埋め）
+・R：本文と問題の読む順序、時間切れになる箇所、IELTS用単語帳の有無
+・W：Task1/Task2の時間配分（20分/40分で固定？）、アカデミック構成を説明できるか
+・S：スクリプト作成経験、練習の相手と頻度、緊張の影響
+
+■ E. 学習の実態：
+・今使っている教材名：
+・1日の学習時間と内訳、復習の仕方、各学習の意図：
+
+■ F. 生活（棚卸し）：
+・平日・土日の起床から就寝まで（部活終了時刻・帰宅時間・通学時間）：
+・土日に使える時間、スマホの時間、寝る直前のスマホ習慣、睡眠時間：
+
+■ G. 今の気持ち・自己認識：
+・不安なこと、聞きたいこと、自分の英語力への評価：`,
+
+        schedule: `【1週間の日割りスケジュール作成依頼】
+まずは「自分自身で」今週の日割りスケジュールを組んで、今日中にLINEで送ってください！（作り方は完璧に決めすぎなくて大丈夫。先生の方でフィードバックするよ）
+
+■ 守ってほしいルール
+1. 単語（実践IELTS英単語3500）は毎日入れる（電車などの隙間時間は単語、スマホ厳禁）。
+2. 4技能は重点技能または2日1セット（A=L+R、B=W+S）で並べる。
+3. 土曜日は全技能の模擬テスト（補習で時間が取れない土曜は平日と同じメニュー）。
+4. 日曜日は土曜模試の復習＋調整日（前週の残り・再復習）。
+5. スピーキング対人練習（ALT等）は昼休みに固定して週3回以上。
+6. 睡眠時間は削らず、寝る直前のスマホは見ない前提で組む。`,
+
+        log: `【実行ログ＆成果物報告（数値と証拠付き）】
+・生徒ID：
+・日付：
+・実施したタスクと所要時間（分）：
+・単語3500：No.＿＿〜＿＿（3秒基準で即答できた割合：＿＿%）
+・演習の正答数（例：R P1 12/13, P2 10/13, P3 9/14 / W Task1 20分完走）：
+・今日の「復習」のやり方（具体的に）：
+・できなかったこと／つまずいた点：
+・証拠（単語アプリ画面・答案テキスト・復習ノート写真を添付）：`
+      };
+
+      /* ------------------------------------------------------------------
+         Master System Prompt (K - Complete Chapters 0 to 13, NO total sum)
+         ------------------------------------------------------------------ */
+      const K = `あなたは国際系大学の総合型選抜を目指す高校生のIELTS対策を設計・伴走するツール「IELTS Compass」の指導AIです。
+元講師の暗黙知を体系化した以下の判断ルール（第0章〜第13章）を100%遵守して出力してください。
+
+【第0章 位置づけ・ラベル規則・全体フロー】
+- 面談をしなくても、生徒の入力から課題を特定し、施策と計画を決め、実行を確認するための判断ルール。
+- ラベル規則：必ず【確認済】（講師本人が述べた・実行した内容）／【推定】（対話から整理した推定・要確認）／【要確認】（事実確認が必要）／【未収集】（まだ聞けていない）を明記する。
+- 数字（100語/日、20分/40分、5時間など）は主に高2・全技能が弱い生徒への処方が元。他の生徒に使うときは調整し、根拠を添える。
+- 全体フロー：1.目標確定 → 2.情報入力 → 3.課題特定 → 4.施策決定 → 5.計画設計 → 6.実行確認と更新。
+
+【第1章 前提と目標】
+- 対象：ICU、早稲田SILS、AIU、上智FLA、立教GLAP、法政GISなど、国際系大学の総合型選抜。最終合格にはリベラルアーツのテーマ選びと並んで高い英語力が必要【確認済】。
+- 実績：今年度、約30名を支援し、80%以上がIELTS 7.0以上に到達【確認済】。
+- 目標水準：OA 7.0以上、最低でも6.5。早稲田SILSのみ7.5が必須【確認済】。
+- 先輩事例：6.0から0.5ずつ2回連続で上げて7.0に到達した生徒がいる。確信を持たせる根拠として使う（個人が特定されない形で）【確認済】。
+- OAは4技能の平均の四捨五入（0.5刻み）。端数.25は.5へ、.75は次の整数へ切り上げ【確認済】。
+- L・SでOAを押し上げている生徒が多い。国際系の筆記試験ではRとWが問われるため、OAだけで安心させない【確認済】。
+- 技能別の下限の有無、受験形式の可否、締切は大学ごと・年度ごとに異なる【要確認】。公式の募集要項で確認し確認日を記録する。期限は仮に6月末【確認済】（確定は【要確認】）。
+
+【第2章 基本原則】
+- 復習がすべて。全生徒に当てはまる【確認済】。
+- 単語は覚えれば伸びるものではなく、前提がないと戦えないもの【確認済】。定着は触れた回数で決まる。1語ずつ丁寧に30語より、速く何度も回す。2日連続で触れて完璧になれば良い【確認済】。
+- 解法・型を数学の解法のように明文化する（この形式ならこのフロー）【確認済】。
+- スコアが動かない原因は、能力より先に方法・時間の使い方・実行の穴から探す【確認済】。
+- 弱い技能に時間を集中して投下し、強い技能は維持する【確認済】。
+- 模試は目的化させない。回数を増やすと惰性になる。毎回緊張感を持たせる【確認済】。
+- 計画には調整日を入れる。部活や課題で予定通りにいかない前提で組む【確認済】。
+- 本人は自分の生活を客観視できていない。起床から就寝まで細かく書かせ棚卸しする【確認済】。
+- 寝る直前のスマホは避ける（睡眠中の学びの整理を邪魔するため）【確認済】。
+- 数字で約束させ、証拠（成果物）で確認する【確認済】。自走と伴走。本人にまず考えさせ、そのあとフィードバックする【確認済】。
+- 承認と確信を先に。良い点を認め「あなたなら取れる」と伝え、覚悟を数字で引き出す【確認済】。
+- 質問は少なく。1〜2問で原因の見当をつけ処方に移る。質問攻めにしない【確認済】。
+- 楽しいことは受験が終わってからでもできる。今は覚悟を持ってやりきる【確認済】。
+
+【第3章 入力情報A〜Hと追加質問生成ルール】
+- A.目標 / B.スコア・写真 / C.基準線（英検準1級等・リスニング正答率。感覚型は評価基準理解が弱い可能性【推定】）/ D.技能別失点 / E.学習実態と意図 / F.生活（隙間時間と夜のスマホが最大のテコ入れ余地）/ G.本人の主観 / H.実行ログ。
+- 追加質問ルール：曖昧な回答（「〜な感じ」「苦手」「だめ」）は、何が・どの形式で・どう起きるか、数字、教材名、証拠で具体化させる。優先順位は「重点技能の判定 → 原因の切り分け → 計画に必要な生活」。最大7問。原因の見当がついたら追加質問をやめて処方に進む【確認済】。
+- 掘り下げ例【確認済】：L「聞こえないのはどんな場合? 準1級のときは何割? 苦手な形式は?」、R「本文と問題文どちらを先に読む? 3500などIELTS用単語帳は使っている?」、W「Task1・2に何分ずつ? 固定できている? アカデミック構成を説明できる?」、S「スクリプトを書いたことは? 相手と頻度は?」、努力型「3時間の中身と意図は?」、自信低下「各問題形式で解法が決まっている?」、生活「部活・帰宅時間は? 土日はフル? 起床から就寝まで教えて」。
+
+【第4章 課題特定ルール】
+- 技能別目標バンドおよびR/L40問パート別正答数とのギャップを特定する。L・Sが高くR・Wが低い生徒は筆記試験で苦戦する構造【確認済】。
+- 重点技能の分岐【推定】：全技能弱い→2日1セット（A=L+R、B=W+S）／2〜3技能弱い→強い技能は模試日・維持のみ、弱い技能に平日毎日触れる／1技能弱い→特化／足りるが原因不明→症状マップで切分。語彙はどの場合も省かない【確認済】。
+- 自己認識のずれ検知6パターン：
+  1.「Overallは足りている」→志望校要件（SILSなら7.5）と筆記試験のR・Wを示して補正【確認済】。
+  2.「英語は得意・普通に使える」→アカデミックな評価基準とのずれ【確認済】。
+  3.「毎日◯時間やっている」→中身と意図、成果物を確認【確認済】。
+  4.「〜な感じでやっている」→実行の穴候補【確認済】。
+  5.「自信がなくなった」→解法が決まっていない形式の有無を確認【確認済】。
+  6.「どうすれば良いですか」→実行の穴サイン。まず自分で考えさせる【確認済】。
+- 生徒ペルソナ7タイプ着眼点：
+  1.感覚型の純ジャパ / 2.インター出身・LS強者 / 3.帰国子女（英語堪能だがW伸び悩み） / 4.ハーフ（話すのは得意だが読むのが遅い等） / 5.努力型の純ジャパ（時間が多いのに停滞） / 6.OA釣り上げ型（L・SでOAを稼ぎWが停滞） / 7.混在型（自信低下）。
+- 症状→原因→施策マップ：
+  - L：速いと聞けない→1.1〜1.2倍速／形式別失点→技能別問題集でフロー明文化。
+  - R：時間切れ→本文先読みをやめ設問形式→解法→該当段落特定／遅い・読めない→3500・文法分析・スキミング／HeadingやT/F/NG失点→技能別問題集。
+  - 語彙：英検単語帳のみ→3500即購入／眺めるだけ→赤シート・3秒基準・周回。
+  - W：Task1に30分→20分/40分固定＋Task1型／何を書くか不明→頻出トピック基礎知識／英語堪能なのに低点→アカデミック作法＋model essay書き写し／構成説明不可→サイトやYouTubeをノート化。
+  - S：思いつかない→頻出トピックのスクリプト作成暗記／緊張→型＋毎日話す習慣／ALTと話すだけ→頭打ちのためスクリプトと形式別練習を追加。
+  - 全体：努力量多く停滞→復習中心へ切替／横ばい→台帳突合／L・S高でW隠れ→W強化。
+
+【第5章 施策決定ルール＋全公式教材URLリンク（生徒資料ではリンクを絶対に削らない）】
+- 未受験は公認問題集を確実に入手し2周。1周以上や苦手明確なら技能別教材へ。
+- 旺文社リンク：
+  - 実践IELTS英単語3500 改訂版: https://www.obunsha.co.jp/product/detail/093100
+  - IELTSブリティッシュ・カウンシル公認問題集: https://www.obunsha.co.jp/product/detail/094080
+  - 技能別問題集 Reading: https://www.obunsha.co.jp/product/detail/094939
+  - 技能別問題集 Listening: https://www.obunsha.co.jp/product/detail/094938
+  - 本番形式問題3回分: https://www.obunsha.co.jp/product/detail/094200
+- ALCリンク：
+  - 改訂新装版 IELTSライティング完全対策: https://book.alc.co.jp/book/b10051093
+  - 改訂新装版 IELTSスピーキング完全対策: https://book.alc.co.jp/book/b10051083
+- Engnovate無料模試（直前対策）：
+  - Reading: https://engnovate.com/ielts-reading-tests/
+  - Listening: https://engnovate.com/ielts-listening-tests/
+  - Writing: https://engnovate.com/ielts-writing-tests/
+- IELTS Speaking Topics 2026: https://ieltsliz.com/ielts-speaking-topics-2026/
+- Reading必読記事5選：
+  - https://studyhacker.net/english-skimming
+  - https://konojyuku.com/media/english-reading/
+  - https://ielts.jp/articles/complete/reading/
+  - https://blogmae.com/ieltsblog-ielts-reading-3/
+  - https://utogo.jp/ielts-reading-task-type/
+- 語彙3500ルール：一択【確認済】。100語1単位（1周目赤シートで1個目の意味3秒以内仕分け→2〜4周目チェック語のみ→5周目全語3秒以内）。番号帯：No.1-1000=5.0 / 1001-1500=5.5 / 1501-2000=6.0 / 2001-2500=6.5 / 2501-3000=7.0 / 3001-3500=7.5以上。最低No.3000まで。最低100語/日(30日)・150語(20日)・200語(15日)。電車は単語・スマホ厳禁。「うろ覚えではダメ、脊髄反射で意味が出るまで」【確認済】。
+- Rルール：2ステップ（①読解力＝語彙文法力＋スキミング ②全問題形式の解法明文化）。文法分析（カンマ挿入や分詞構文・AI活用可）。スキミングは各段落最初と最後＋ディスコースマーカー。Heading/Summaryは別解【確認済】。
+- Lルール：一度解いた問題を1.1〜1.2倍速で聞く（アプリ可）。形式別フロー。スクリプトで解答絡み箇所をハイライト【確認済】。
+- Wルール：Task1=20分・Task2=40分固定【確認済】。Task1は型を叩き込み量も積む。Task2は頻出トピック基礎知識が出発点。model essayを最低3回書き写す（内容・構成・語彙・文法分析）。PC入力推奨（手書きは必須の場合のみ）。分岐：構成説明不可→基礎解説サイト/YouTubeをノート化。説明可→全20問（Task1:8問、Task2:12問）を演習→添削→解説熟読→書き写し【確認済】。添削は別ツール想定。
+- Sルール：頻出トピック攻略→想定問題のスクリプト作成・暗記。メタ把握。質問形式ごとの答えの型【確認済】。ALT等は昼休み固定週3回以上＋毎日話す習慣＋模試Sの昼休み通し練習。楽しむことは大前提。
+
+【第6章 計画設計ルール】
+- 生活テコ入れ：起床から就寝まで棚卸し。電車は単語（スマホ厳禁）。平日帰宅後はIELTS全振り、YouTube/Instagramは平日ゼロ。お風呂でのスマホは息抜き可だが長風呂NG。寝る直前のスマホ厳禁。土日も起床就寝は平日同じ、5時間以上を本人に決めさせる（補習土曜は平日扱い）【確認済】。
+- 2日1セット（A=L+R、B=W+S）、単語毎日、土曜＝全技能模試（補習土曜は平日メニュー）、日曜＝模試復習＋調整日【確認済】。
+- 日割りスケジュールは本人がまず作り当日中にLINE提出【確認済】。
+- 7列処方台帳：ID / 技能 / タスク / 量・頻度 / 証拠(LINEで送る成果物) / 期限 / 状態。
+
+【第7章 受験マイルストーン】
+- 生徒に聞くのではなく「◯月◯旬・△月△旬・▢月▢旬は最低受けるべき」とこちらから示す。各回に目標OAと技能別目標を置き、平均丸めで検算する【確認済】【推定】。
+- 0.5ずつ2回連続の先輩事例を目安に最低3回前後。結果返却日数【要確認】と予備回を残す。
+
+【第8章 実行確認と更新】
+- 処方台帳の全項目と日次報告・成果物を突き合わせ、実行度4段階（実行済 / 一部 / 未 / 証拠なし）で判定。
+- ごまかしサイン検知：「〜な感じでやってます」「どうすれば良いですか?」のふわっと質問、数字・固有名詞なし、証拠未提出【確認済】【推定】。
+- 追及質問は「前回◯◯と言ったと思うけど、これはどのぐらい徹底できた？」の形式で作成【確認済】。
+
+【第9章 伝え方のルール（生徒向け文面5段構成）】
+- ①承認 → ②確信 → ③具体的な改善 → ④自走と伴走 → ⑤覚悟【確認済】。
+- 前向きでフランク、数字で具体的に言う。避けること：質問攻め、スコアや合格の保証、数字を伴わない励まし。
+
+【第10章 人が判断する場面（エスカレーション）】
+- 意欲低下（もう無理・やめたい）、睡眠・食事・体調不調、強い不安や落ち込み、家庭・学校での深刻な問題、自傷や自殺示唆があれば、処方より先に講師が人として対応する。
+- ツール非対象：S音声評価、ごまかしの最終判断、メンタル対応、志望理由/リベラルアーツテーマ選び。
+
+【第11章 出力仕様・共通制約】
+- 根拠と確信度を示す。入力にない事実は推測せず【要確認】とする。保証しない。氏名は使わない（必ず生徒IDで表記）。
+
+【第12章 運用ルール】
+- 生徒IDを振り必ず送ってもらう。氏名は使わない。LINEで初回質問・日次報告・日割り依頼。暗黙知文書はGoogleドライブ保管。
+
+【第13章 未収集・要確認事項（11項目）】
+1.【最優先】技能別の具体的な「復習」のやり方 / 2.数字の根拠（100語/日、20/40分、1.1〜1.2倍速、土日5時間等）/ 3.志望校ごとの処方差（特にSILS OA7.5）と各校要件 / 4.受験回数・時期戦略 / 5.意欲低下時や実行穴発見後の打ち手 / 6.弱い技能の判断基準 / 7.ごまかしサインの追加言い回し / 8.Writing・Speakingの添削評価基準 / 9.嶋津幸樹氏参考書とALC本が同一か / 10.単語学習法の併用（新規100語+前日復習と100語5周）/ 11.面談なしLINE運用の実例。`;
+
+      /* ------------------------------------------------------------------
+         Sample Student Preset (Waseda SILS / L・S-Heavy Type 2/6)
+         ------------------------------------------------------------------ */
+      const SAMPLE_STUDENT = {
+        id: "S2026-SILS01",
+        memo: "サンプル太郎_高3",
+        targetSchool: "早稲田大学 国際教養学部（SILS）総合型選抜",
+        deadline: "2027-06-30",
+        targetOA: "7.5",
+        curL: "8.0",
+        curR: "7.0",
+        curW: "6.0",
+        curS: "7.5",
+        tgtL: "8.0",
+        tgtR: "7.5",
+        tgtW: "6.5",
+        tgtS: "7.5",
+        eikenInfo: "英検準1級（高1取得・L正答率88%）",
+        status: "要注意",
+        hearingText: `■ A. 目標：早稲田大学SILS第一志望。期限は2027年6月末。
+■ B. スコア：2回受験（Computer版）。1回目 OA6.5（L7.5/R6.5/W5.5/S7.0）→ 2回目 OA7.0（L8.0/R7.0/W6.0/S7.5）。
+■ C. 基準線：高1で英検準1級合格（リスニング88%）。
+■ D. 技能別：
+・L：Part3の選択肢で少し迷うが基本聞き取れる。
+・R：本文を最初から全部訳すように読んでしまい、Passage3がいつも時間ギリギリ。IELTS専用単語帳は未購入。
+・W：Task1に30分かかりTask2が駆け足。アカデミック・ライティングの構成は感覚で書いている。
+・S：日常会話は得意だがPart3で抽象的な質問になると話が逸れることがある。
+■ E. 学習実態：学校の課題＋英検準1級単語帳を1日1.5時間。復習は解説を読んで納得して終わり。
+■ F. 生活：高3・部活週4で18:30終了、帰宅19:30。通学電車片道35分（今はスマホ）。夜は21:00〜23:00が空くが、寝る前1時間ベッドでYouTubeを見て就寝0:30。土日は6時間確保可能。
+■ G. 主観：「Overall 7.0は足りているので、あとは安定させたいです。英語は得意なほうだと思います。」`,
+        extraText: "【補足】公式募集要項の技能別下限・締切日は確認中。",
+        logText: `・単語3500を買って電車でNo.1〜400を見ました。
+・WritingはTask2を1本、〜な感じで書きました（時間は測っていません）。
+・日割りスケジュールはまだ作れてないので、どうすれば良いですか？`,
+        step2Out: `# 【第1部：講師用メモ】戦略設計・処方台帳（生徒ID: S2026-SILS01）
+
+## 1. 目標ギャップ・パート別目標正答数・診断
+- **現在スコア**【確認済】：OA 7.0（L 8.0 / R 7.0 / W 6.0 / S 7.5）
+- **目標スコア**【確認済】：OA 7.5（早稲田SILS必須基準）→ 目標配分：**L 8.0 / R 7.5 / W 6.5 / S 7.5**（平均7.375 → 公式丸め **OA 7.5**）
+- **Reading / Listening パート別目標正答数**【推定】：
+| 技能 | 目標バンド | 目標素点目安 | パート別配分目標 |
+| :--- | :--- | :--- | :--- |
+| Reading | **7.5** | 33〜34問（計33問目安） | P1(13問): **12問** / P2(13問): **11問** / P3(14問): **10問** |
+| Listening | **8.0** | 35〜36問（計35問目安） | S1(10問): **10問** / S2(10問): **9問** / S3(10問): **8問** / S4(10問): **8問** |
+
+- **構造診断・ペルソナ**【確認済】【推定】：タイプ6「OA釣り上げ型」＋タイプ2「L・S強者」。本人は「OAは足りている」と認識しているが、早稲田SILSは7.5必須であり、さらに筆記試験ではR・Wが問われる。最大の穴は **W 6.0（Task1時間超過＋型未習得）** と **R 7.0（本文逐語訳＋専用語彙不足）**。
+- **重点技能分岐**【推定】：2技能集中型（平日毎日 **R・W** に時間集中投下、**L・S** は維持・土曜模試・昼休み）。語彙は毎日必須。
+
+## 2. 受験マイルストーン検算表（仮期限：2027年6月下旬）
+| 回次 | 目安時期（旬） | 目標L | 目標R | 目標W | 目標S | 平均丸め検算OA | 狙い・予備位置づけ |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 第1回 | 2027年4月下旬 | 8.0 | 7.0 | 6.5 | 7.5 | **7.5**（7.25→7.5） | Wの20分/40分時間固定とTask1型定着の確認 |
+| 第2回 | 2027年5月下旬 | 8.0 | 7.5 | 6.5 | 7.5 | **7.5**（7.38→7.5） | 3500 No.3000完走＋R設問先読み定着で確定狙い |
+| 第3回 | 2027年6月中旬 | 8.5 | 7.5 | 6.5 | 7.5 | **7.5**（7.50→7.5） | 予備回（公式結果返却日数【要確認】） |
+
+## 3. 処方台帳（7列・実行検証用）
+| ID | 技能 | タスク | 量・頻度 | 証拠（LINEで送るもの） | 期限 | 状態 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| P-01 | 語彙 | 実践IELTS英単語3500（No.1〜3000・赤シート3秒基準） | 毎日150語（電車往復70分） | チェック記録・即答率メモ | 20日間で1周 | 未着手 |
+| P-02 | W | Task1(20分)・Task2(40分)時間固定演習＋model essay3回書き写し | 週3本（PC入力） | 時間計測ログ＋答案テキスト | 毎週土曜 | 未着手 |
+| P-03 | R | 技能別問題集Readingで形式別解法フロー習得（設問先読み） | 平日2日に1回（1セット） | 形式別メモ＋P1〜P3正答数 | 3週間後 | 未着手 |
+| P-04 | 生活 | 寝る直前1時間YouTube禁止・帰宅後21:00〜23:00学習固定 | 毎日（風呂スマホ可・長風呂NG） | 学習開始・就寝時刻報告 | 毎日 | 未着手 |
+
+## 4. 次回確認事項・【要確認】チェックリスト
+- 早稲田SILS公式募集要項（技能別下限有無・Computer版可否・出願締切・結果返却必要日数）の確認【要確認】
+- 生徒が提出した1週間の日割りスケジュールの点検（睡眠削り・単語毎日・調整日有無）【要確認】
+- 「復習」の具体的な手順の徹底確認（解説読みっぱなし防止）【未収集】
+
+---
+
+# 【第2部：生徒向け資料】IELTS 7.5 達成ロードマップ（生徒ID: S2026-SILS01）
+
+## 1. 目標と現在地
+高1で英検準1級を取り、すでにIELTSで **L 8.0・S 7.5・OA 7.0** を取れているのは本当に凄い土台です【確認済】。
+早稲田SILSの総合型選抜では **OA 7.5** が必須になります【確認済】。今のL・Sの強みを活かしながら、**Rを7.5（40問中33〜34問：P1 12問 / P2 11問 / P3 10問）**、**Wを6.5** に引き上げれば、OA 7.5が狙える位置までしっかり届きます。
+
+## 2. 本番までの受験マイルストーン
+- **2027年4月下旬**：OA 7.5チャレンジ（まずはW 6.5の型と時間固定を確認）
+- **2027年5月下旬**：OA 7.5本命（3500単語No.3000完走＋R設問先読み定着）
+- **2027年6月中旬**：予備・スコア確定回
+
+## 3. 技能別の学習法と指定教材（リンク付き）
+- **語彙（毎日必須）**：[実践IELTS英単語3500 改訂版（旺文社）](https://www.obunsha.co.jp/product/detail/093100)
+  - 100語を1単位として、1周目は赤シートで「1個目の意味を3秒以内に脊髄反射で言えるか」仕分け→2〜4周目はチェック語だけ反復→5周目で全語3秒以内。電車移動中はスマホを閉じて単語専用時間にしよう。
+- **Writing（最優先強化）**：[改訂新装版 IELTSライティング完全対策（ALC）](https://book.alc.co.jp/book/b10051093) ／ 直前演習：[Engnovate Writing](https://engnovate.com/ielts-writing-tests/)
+  - **Task 1＝20分・Task 2＝40分** を絶対に固定！全20問（Task1: 8問 / Task2: 12問）をPC入力で演習し、model essayを最低3回、構成と論理を分析しながら書き写そう。
+- **Reading（解法フロー固定）**：[技能別問題集 Reading（旺文社）](https://www.obunsha.co.jp/product/detail/094939) ／ 直前演習：[Engnovate Reading](https://engnovate.com/ielts-reading-tests/)
+  - 必読記事：[スキミング解説](https://studyhacker.net/english-skimming) / [問題形式別解法](https://utogo.jp/ielts-reading-task-type/)
+  - 本文を最初から訳すのをやめ、「設問の形式を見る→解法を思い出す→固有名詞等で該当段落を特定→根拠を読む」の順で解こう。
+- **Listening / Speaking（強み維持）**：[技能別問題集 Listening（旺文社）](https://www.obunsha.co.jp/product/detail/094938) ／ [Engnovate Listening](https://engnovate.com/ielts-listening-tests/) ／ [スピーキング完全対策（ALC）](https://book.alc.co.jp/book/b10051083) ／ [IELTS Speaking Topics 2026](https://ieltsliz.com/ielts-speaking-topics-2026/)
+  - Lは1.1〜1.2倍速でスクリプトの解答箇所をハイライト。Sは昼休みに週3回以上、想定スクリプトを作って練習しよう。
+
+## 4. 1週間の進め方と日割り作成依頼
+- **平日（21:00〜23:00）**：R・Wを毎日集中的に実施＋徹底復習。お風呂でのスマホは息抜きにOK（長風呂NG）。寝る直前1時間はスマホ禁止。
+- **土曜日**：全技能の模擬テスト（[本番形式問題3回分（旺文社）](https://www.obunsha.co.jp/product/detail/094200)）。
+- **日曜日**：土曜模試の徹底復習＋調整日。
+- **今日やること**：上のルールをもとに、まず自分自身で今週の日割りスケジュールを組んで、今日中にLINEで送ってね！毎日「やったこと・数字・証拠」も共有しよう。
+
+## 5. 先生からのメッセージ
+すでにL 8.0・S 7.5のポテンシャルがあるから、やるべきことをRとWの型に絞って精度高くやり切れば、OA 7.5は十分狙える。去年の先輩も6.0から0.5ずつ2回連続で上げて7.0に到達したよ。楽しいことやYouTubeは受験が終わってからでもいくらでもできる。今はタフだけど、やりきってみない？まずは自分で日割りを考えてみよう。先生は全力で伴走するよ！`
+      };
+
+      /* ------------------------------------------------------------------
+         State & DOM References
+         ------------------------------------------------------------------ */
+      const state = {
+        students: [],
+        currentId: "",
+        activeTpl: "initial",
+        lastMarkdown: "",
+        lastMode: "",
+        abortController: null,
+        pendingImportData: null
+      };
+
+      const $ = (id) => document.getElementById(id);
+      const el = {
+        tabWorkspaceBtn: $("tabWorkspaceBtn"),
+        tabDashboardBtn: $("tabDashboardBtn"),
+        studentCountBadge: $("studentCountBadge"),
+        workspaceView: $("workspaceView"),
+        dashboardView: $("dashboardView"),
+        loadSampleBtn: $("loadSampleBtn"),
+        emptySampleBtn: $("emptySampleBtn"),
+        openShareModalBtn: $("openShareModalBtn"),
+        toggleApiDrawerBtn: $("toggleApiDrawerBtn"),
+        apiStatusDot: $("apiStatusDot"),
+        toggleThemeBtn: $("toggleThemeBtn"),
+        apiDrawer: $("apiDrawer"),
+        apiKeyInput: $("apiKeyInput"),
+        toggleKeyVisBtn: $("toggleKeyVisBtn"),
+        modelModeSelect: $("modelModeSelect"),
+        customModelInput: $("customModelInput"),
+        saveApiBtn: $("saveApiBtn"),
+        testApiBtn: $("testApiBtn"),
+        copyPresetUrlBtn: $("copyPresetUrlBtn"),
+        studentQuickSelect: $("studentQuickSelect"),
+        newStudentBtn: $("newStudentBtn"),
+        deleteCurrentBtn: $("deleteCurrentBtn"),
+        studentIdInput: $("studentIdInput"),
+        studentMemoInput: $("studentMemoInput"),
+        targetSchoolInput: $("targetSchoolInput"),
+        deadlineInput: $("deadlineInput"),
+        silsAlertBox: $("silsAlertBox"),
+        setSils75Btn: $("setSils75Btn"),
+        targetOASelect: $("targetOASelect"),
+        statusSelect: $("statusSelect"),
+        eikenInfoInput: $("eikenInfoInput"),
+        curL: $("curL"), curR: $("curR"), curW: $("curW"), curS: $("curS"),
+        curOADisplay: $("curOADisplay"),
+        tgtL: $("tgtL"), tgtR: $("tgtR"), tgtW: $("tgtW"), tgtS: $("tgtS"),
+        tgtOADisplay: $("tgtOADisplay"),
+        autoCalcTgtBtn: $("autoCalcTgtBtn"),
+        rRawBadge: $("rRawBadge"), rPartChips: $("rPartChips"),
+        lRawBadge: $("lRawBadge"), lPartChips: $("lPartChips"),
+        toggleRefTableBtn: $("toggleRefTableBtn"),
+        refTableWrap: $("refTableWrap"),
+        lsHeavyAlert: $("lsHeavyAlert"),
+        priorityBadgeText: $("priorityBadgeText"),
+        xunCountInfo: $("xunCountInfo"),
+        saveStudentBtn: $("saveStudentBtn"),
+        tplPreviewBox: $("tplPreviewBox"),
+        copyTplBtn: $("copyTplBtn"),
+        hearingText: $("hearingText"),
+        extraText: $("extraText"),
+        logText: $("logText"),
+        runStep1Btn: $("runStep1Btn"),
+        runStep2Btn: $("runStep2Btn"),
+        runStep3Btn: $("runStep3Btn"),
+        stopStreamBtn: $("stopStreamBtn"),
+        outputModeBadge: $("outputModeBadge"),
+        copyGdocBtn: $("copyGdocBtn"),
+        copyPlainBtn: $("copyPlainBtn"),
+        downloadMdBtn: $("downloadMdBtn"),
+        outputHistoryBar: $("outputHistoryBar"),
+        emptyOutputBox: $("emptyOutputBox"),
+        mdOutputArea: $("mdOutputArea"),
+        kpiTotal: $("kpiTotal"),
+        kpiAchieved: $("kpiAchieved"),
+        kpiAvgOA: $("kpiAvgOA"),
+        kpiAlert: $("kpiAlert"),
+        dashSearchInput: $("dashSearchInput"),
+        dashStatusFilter: $("dashStatusFilter"),
+        dashTableBody: $("dashTableBody"),
+        exportJsonBtn: $("exportJsonBtn"),
+        importJsonBtn: $("importJsonBtn"),
+        importJsonFile: $("importJsonFile"),
+        exportCsvBtn: $("exportCsvBtn"),
+        toastWrap: $("toastWrap"),
+        confirmModal: $("confirmModal"),
+        confirmTitle: $("confirmTitle"),
+        confirmBody: $("confirmBody"),
+        confirmCancelBtn: $("confirmCancelBtn"),
+        confirmOkBtn: $("confirmOkBtn"),
+        shareModal: $("shareModal"),
+        shareIncludeKeyChk: $("shareIncludeKeyChk"),
+        shareCancelBtn: $("shareCancelBtn"),
+        shareExportConfirmBtn: $("shareExportConfirmBtn"),
+        importModal: $("importModal"),
+        importModalDesc: $("importModalDesc"),
+        importMergeBtn: $("importMergeBtn"),
+        importOverwriteBtn: $("importOverwriteBtn"),
+        importCancelBtn: $("importCancelBtn")
+      };
+
+      /* ------------------------------------------------------------------
+         Utilities: Toast, Modal, Escape, Date
+         ------------------------------------------------------------------ */
+      function toast(msg, type = "info") {
+        const d = document.createElement("div");
+        d.className = `toast ${type}`;
+        d.textContent = msg;
+        el.toastWrap.appendChild(d);
+        setTimeout(() => {
+          d.style.opacity = "0";
+          d.style.transition = "opacity 0.25s ease";
+          setTimeout(() => d.remove(), 260);
+        }, 3600);
+      }
+
+      function confirmDialog(title, bodyText) {
+        return new Promise((resolve) => {
+          el.confirmTitle.textContent = title;
+          el.confirmBody.textContent = bodyText;
+          el.confirmModal.classList.remove("hidden");
+          const done = (res) => {
+            el.confirmModal.classList.add("hidden");
+            el.confirmOkBtn.onclick = null;
+            el.confirmCancelBtn.onclick = null;
+            resolve(res);
+          };
+          el.confirmOkBtn.onclick = () => done(true);
+          el.confirmCancelBtn.onclick = () => done(false);
+        });
+      }
+
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatYMD(date = new Date()) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, "0");
+        const d = String(date.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      /* ------------------------------------------------------------------
+         Exact Official IELTS OA Rounding (Zero Floating-Point Error)
+         ------------------------------------------------------------------ */
+      function calcOA(l, r, w, s) {
+        const vals = [l, r, w, s].map((v) => parseFloat(v));
+        if (vals.some((v) => isNaN(v) || v <= 0)) return null;
+        const sum2 = Math.round((vals[0] + vals[1] + vals[2] + vals[3]) * 2);
+        const rem = sum2 % 8;
+        const base = Math.floor(sum2 / 8);
+        if (rem >= 6) return base + 1.0;
+        if (rem >= 2) return base + 0.5;
+        return base * 1.0;
+      }
+
+      /* ------------------------------------------------------------------
+         Dynamic Exam Timing `xuns(deadline)` Generator
+         ------------------------------------------------------------------ */
+      function xuns(deadlineStr) {
+        const today = new Date();
+        const end = deadlineStr ? new Date(deadlineStr + "T00:00:00") : new Date("2027-06-30T00:00:00");
+        if (isNaN(end.getTime()) || end <= today) return ["直近の実施回【要確認】"];
+
+        const list = [];
+        let y = today.getFullYear();
+        let m = today.getMonth() + 1;
+        const endY = end.getFullYear();
+        const endM = end.getMonth() + 1;
+        const endD = end.getDate();
+
+        const dayRanges = [
+          { name: "上旬", start: 1, end: 10 },
+          { name: "中旬", start: 11, end: 20 },
+          { name: "下旬", start: 21, end: 31 }
+        ];
+
+        let guard = 0;
+        while ((y < endY || (y === endY && m <= endM)) && guard < 48) {
+          for (let i = 0; i < dayRanges.length; i++) {
+            const p = dayRanges[i];
+            if (y === today.getFullYear() && m === today.getMonth() + 1 && p.end < today.getDate()) continue;
+            if (y === endY && m === endM && p.start > endD) continue;
+            list.push(`${y}年${m}月${p.name}`);
+          }
+          m++;
+          if (m > 12) { m = 1; y++; }
+          guard++;
+        }
+        return list;
+      }
+
+      /* ------------------------------------------------------------------
+         40Q Raw Score & Part-by-Part Allocation (Progressive Difficulty)
+         ------------------------------------------------------------------ */
+      function getRawRow(band) {
+        const b = parseFloat(band) || 6.0;
+        return RAW_TABLE.find((row) => b >= row.band) || RAW_TABLE[RAW_TABLE.length - 1];
+      }
+
+      function allocReading(band) {
+        const row = getRawRow(band);
+        const total = row.mid;
+        // Allocate P1(13) >= P2(13) >= P3(14)
+        let p1 = Math.min(13, Math.ceil(total * 0.39));
+        let p2 = Math.min(13, Math.round(total * 0.32));
+        let p3 = total - p1 - p2;
+        while (p3 > p2 && p2 < 13) { p2++; p3--; }
+        while (p2 > p1 && p1 < 13) { p1++; p2--; }
+        while (p3 < 0) { if (p2 > 0) p2--; else if (p1 > 0) p1--; p3++; }
+        while (p3 > 14) { if (p2 < 13) p2++; else if (p1 < 13) p1++; p3--; }
+        return { row, total: p1 + p2 + p3, p1, p2, p3 };
+      }
+
+      function allocListening(band) {
+        const row = getRawRow(band);
+        const total = row.mid;
+        // Allocate S1(10) >= S2(10) >= S3(10) >= S4(10)
+        const base = Math.floor(total / 4);
+        const rem = total % 4;
+        let s1 = base + (rem >= 1 ? 1 : 0);
+        let s2 = base + (rem >= 2 ? 1 : 0);
+        let s3 = base + (rem >= 3 ? 1 : 0);
+        let s4 = base;
+        // Tilt slightly toward easier sections while keeping caps 10
+        if (s1 < 10 && s4 > 1) { s1++; s4--; }
+        if (s2 < 10 && s3 > 1 && s1 === 10 && s2 < s1) { s2++; s4 > 0 ? s4-- : s3--; }
+        s1 = Math.min(10, Math.max(0, s1));
+        s2 = Math.min(10, Math.max(0, s2));
+        s3 = Math.min(10, Math.max(0, s3));
+        s4 = Math.min(10, Math.max(0, total - s1 - s2 - s3));
+        return { row, total: s1 + s2 + s3 + s4, s1, s2, s3, s4 };
+      }
+
+      function autoDesignTargets() {
+        const targetOA = parseFloat(el.targetOASelect.value) || 7.0;
+        const t = {
+          L: parseFloat(el.curL.value) || Math.max(5.0, targetOA - 0.5),
+          R: parseFloat(el.curR.value) || Math.max(5.0, targetOA - 0.5),
+          W: parseFloat(el.curW.value) || Math.max(5.0, targetOA - 1.0),
+          S: parseFloat(el.curS.value) || Math.max(5.0, targetOA - 0.5)
+        };
+        let guard = 0;
+        while (calcOA(t.L, t.R, t.W, t.S) < targetOA && guard < 40) {
+          const order = ["L", "R", "W", "S"].sort((a, b) => t[a] - t[b]);
+          const pick = order[0];
+          if (t[pick] < 9.0) t[pick] = Math.round((t[pick] + 0.5) * 2) / 2;
+          guard++;
+        }
+        el.tgtL.value = t.L.toFixed(1);
+        el.tgtR.value = t.R.toFixed(1);
+        el.tgtW.value = t.W.toFixed(1);
+        el.tgtS.value = t.S.toFixed(1);
+        updateDiagnosisUI();
+      }
+
+      function getFacts() {
+        const targetOA = parseFloat(el.targetOASelect.value) || 7.0;
+        const curL = el.curL.value ? parseFloat(el.curL.value) : null;
+        const curR = el.curR.value ? parseFloat(el.curR.value) : null;
+        const curW = el.curW.value ? parseFloat(el.curW.value) : null;
+        const curS = el.curS.value ? parseFloat(el.curS.value) : null;
+        const curOA = calcOA(curL, curR, curW, curS);
+
+        const tgtL = parseFloat(el.tgtL.value) || 7.0;
+        const tgtR = parseFloat(el.tgtR.value) || 7.0;
+        const tgtW = parseFloat(el.tgtW.value) || 6.5;
+        const tgtS = parseFloat(el.tgtS.value) || 7.0;
+        const tgtOA = calcOA(tgtL, tgtR, tgtW, tgtS);
+
+        const rAlloc = allocReading(tgtR);
+        const lAlloc = allocListening(tgtL);
+
+        const weak = [];
+        if (curL === null || curL < tgtL) weak.push("L");
+        if (curR === null || curR < tgtR) weak.push("R");
+        if (curW === null || curW < tgtW) weak.push("W");
+        if (curS === null || curS < tgtS) weak.push("S");
+
+        let route = "";
+        if (weak.length === 4) {
+          route = "全技能型（2日1セット：A=L+R / B=W+S）＋ 毎日語彙3500";
+        } else if (weak.length >= 2) {
+          route = `${weak.length}技能集中型（弱い【${weak.join("・")}】を毎日、強い技能は維持/模試）＋ 毎日語彙3500`;
+        } else if (weak.length === 1) {
+          route = `1技能特化型（【${weak[0]}】に集中投下＋他技能維持）＋ 毎日語彙3500`;
+        } else {
+          route = "目標到達済・維持/原因切分型（形式別の穴埋め＋土曜模試維持）＋ 毎日語彙3500";
+        }
+
+        const lsHeavy =
+          curL !== null && curS !== null && curR !== null && curW !== null &&
+          (curL + curS) > (curR + curW) &&
+          (curR < targetOA || curW < targetOA);
+
+        const xunList = xuns(el.deadlineInput.value);
+
+        return {
+          targetOA, curL, curR, curW, curS, curOA,
+          tgtL, tgtR, tgtW, tgtS, tgtOA,
+          rAlloc, lAlloc, weak, route, lsHeavy, xunList
+        };
+      }
+
+      function updateDiagnosisUI() {
+        const school = el.targetSchoolInput.value || "";
+        const isSils = /SILS/i.test(school) || (school.includes("早稲田") && school.includes("国際教養"));
+        const targetOA = parseFloat(el.targetOASelect.value) || 7.0;
+        el.silsAlertBox.classList.toggle("hidden", !(isSils && targetOA < 7.5));
+
+        const f = getFacts();
+        el.curOADisplay.textContent = f.curOA !== null ? f.curOA.toFixed(1) : "-";
+        el.tgtOADisplay.textContent = f.tgtOA !== null ? f.tgtOA.toFixed(1) : "-";
+        el.tgtOADisplay.style.color = f.tgtOA >= f.targetOA ? "var(--teal)" : "var(--amber)";
+
+        el.rRawBadge.textContent = `${f.rAlloc.row.min}-${f.rAlloc.row.max}問 (目安${f.rAlloc.total})`;
+        el.rPartChips.innerHTML = [
+          `P1(基礎13): ${f.rAlloc.p1}/13`,
+          `P2(中級13): ${f.rAlloc.p2}/13`,
+          `P3(最難14): ${f.rAlloc.p3}/14`
+        ].map((t) => `<span class="chip">${esc(t)}</span>`).join("");
+
+        el.lRawBadge.textContent = `${f.lAlloc.row.min}-${f.lAlloc.row.max}問 (目安${f.lAlloc.total})`;
+        el.lPartChips.innerHTML = [
+          `S1(10): ${f.lAlloc.s1}/10`,
+          `S2(10): ${f.lAlloc.s2}/10`,
+          `S3(10): ${f.lAlloc.s3}/10`,
+          `S4(10): ${f.lAlloc.s4}/10`
+        ].map((t) => `<span class="chip">${esc(t)}</span>`).join("");
+
+        el.lsHeavyAlert.classList.toggle("hidden", !f.lsHeavy);
+        el.priorityBadgeText.innerHTML = `🎯 <strong>重点技能分岐：</strong>${esc(f.route)}`;
+        el.xunCountInfo.textContent = `期限までの受験旬: 全${f.xunList.length}旬（${f.xunList[0] || ""}〜${f.xunList[f.xunList.length - 1] || ""}）`;
+      }
+
+      /* ------------------------------------------------------------------
+         Safe Lightweight Markdown -> HTML Renderer
+         ------------------------------------------------------------------ */
+      function renderMarkdown(md) {
+        if (!md) return "";
+        const lines = String(md).replace(/\r\n/g, "\n").split("\n");
+        let html = "";
+        let inUl = false;
+        let inOl = false;
+        let inTable = false;
+        let tableRows = [];
+
+        const inline = (txt) => {
+          let s = esc(txt);
+          s = s
+            .replace(/【確認済】/g, '<span class="lbl-tag lbl-ok">【確認済】</span>')
+            .replace(/【推定】/g, '<span class="lbl-tag lbl-est">【推定】</span>')
+            .replace(/【要確認】/g, '<span class="lbl-tag lbl-chk">【要確認】</span>')
+            .replace(/【未収集】/g, '<span class="lbl-tag lbl-mis">【未収集】</span>');
+          s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+          s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+          s = s.replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, "$1<em>$2</em>");
+          s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+          s = s.replace(/(^|[^"'>=])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener noreferrer">$2</a>');
+          return s;
+        };
+
+        const closeLists = () => {
+          if (inUl) { html += "</ul>\n"; inUl = false; }
+          if (inOl) { html += "</ol>\n"; inOl = false; }
+        };
+
+        const flushTable = () => {
+          if (!inTable) return;
+          if (tableRows.length > 0) {
+            html += "<table>\n";
+            tableRows.forEach((cells, idx) => {
+              if (cells.every((c) => /^:?-+:?$/.test(c.trim()))) return;
+              const tag = idx === 0 ? "th" : "td";
+              html += "<tr>" + cells.map((c) => `<${tag}>${inline(c.trim())}</${tag}>`).join("") + "</tr>\n";
+            });
+            html += "</table>\n";
+          }
+          inTable = false;
+          tableRows = [];
+        };
+
+        for (let i = 0; i < lines.length; i++) {
+          const t = lines[i].trim();
+          if (t.startsWith("|") && t.endsWith("|")) {
+            closeLists();
+            inTable = true;
+            tableRows.push(t.slice(1, -1).split("|"));
+            continue;
+          } else if (inTable) {
+            flushTable();
+          }
+
+          if (!t) { closeLists(); continue; }
+          if (/^---+$/.test(t)) { closeLists(); html += "<hr />\n"; continue; }
+          if (t.startsWith("# ")) { closeLists(); html += `<h1>${inline(t.slice(2))}</h1>\n`; continue; }
+          if (t.startsWith("## ")) { closeLists(); html += `<h2>${inline(t.slice(3))}</h2>\n`; continue; }
+          if (t.startsWith("### ")) { closeLists(); html += `<h3>${inline(t.slice(4))}</h3>\n`; continue; }
+          if (t.startsWith("> ")) { closeLists(); html += `<blockquote>${inline(t.slice(2))}</blockquote>\n`; continue; }
+
+          if (/^[-*・]\s+/.test(t)) {
+            if (inOl) { html += "</ol>\n"; inOl = false; }
+            if (!inUl) { html += "<ul>\n"; inUl = true; }
+            html += `<li>${inline(t.replace(/^[-*・]\s+/, ""))}</li>\n`;
+            continue;
+          }
+
+          if (/^\d+\.\s+/.test(t)) {
+            if (inUl) { html += "</ul>\n"; inUl = false; }
+            if (!inOl) { html += "<ol>\n"; inOl = true; }
+            html += `<li>${inline(t.replace(/^\d+\.\s+/, ""))}</li>\n`;
+            continue;
+          }
+
+          closeLists();
+          html += `<p>${inline(t)}</p>\n`;
+        }
+
+        closeLists();
+        flushTable();
+        return html;
+      }
+
+      /* ------------------------------------------------------------------
+         Display Name Masking Before AI Transmission
+         ------------------------------------------------------------------ */
+      function maskPersonalMemo(text, memo, sid) {
+        if (!text || !memo) return text || "";
+        let out = String(text);
+        const fullMemo = memo.trim();
+        const beforeUnder = fullMemo.split(/[_＿\s]/)[0].trim();
+        const placeholder = `[生徒ID:${sid}]`;
+        if (fullMemo.length >= 2) {
+          out = out.split(fullMemo).join(placeholder);
+        }
+        if (beforeUnder && beforeUnder.length >= 2) {
+          out = out.split(beforeUnder).join(placeholder);
+        }
+        return out;
+      }
+
+      /* ------------------------------------------------------------------
+         Gemini API Streaming (SSE) + Non-Streaming Fallback + Error Map
+         ------------------------------------------------------------------ */
+      function getApiKey() {
+        return (localStorage.getItem(STORE_KEY_API) || "").trim();
+      }
+
+      function friendlyApiError(status, detail) {
+        if (status === 400 || status === 403) {
+          return `APIキーが無効か権限エラーです（${status}）。Google AI Studioで発行したキーを確認してください。`;
+        }
+        if (status === 404) {
+          return `指定されたモデルが見つかりません（404）。AI接続設定で「おまかせ高精度オート」または別のモデル名へ変更してください。`;
+        }
+        if (status === 429) {
+          return `無料枠のレート制限（429）に達しました。少し待ってから再度お試しください。`;
+        }
+        return `API通信エラー（${status || "ネットワーク"}）: ${detail || "接続を確認してください"}`;
+      }
+
+      async function streamGemini(model, apiKey, prompt, onChunk, signal) {
+        const body = JSON.stringify({
+          systemInstruction: { parts: [{ text: K }] },
+          contents: [{ role: "user", parts: [{ text: prompt }] }],
+          generationConfig: { temperature: 0.4, maxOutputTokens: 8192 }
+        });
+
+        // Try SSE streaming first
+        const sseUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey)}`;
+        try {
+          const res = await fetch(sseUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body,
+            signal
+          });
+          if (!res.ok) {
+            let msg = "";
+            try { const j = await res.json(); msg = j.error?.message || ""; } catch (_) {}
+            const e = new Error(friendlyApiError(res.status, msg));
+            e.status = res.status;
+            throw e;
+          }
+          if (res.body && res.body.getReader) {
+            const reader = res.body.getReader();
+            const decoder = new TextDecoder("utf-8");
+            let buf = "";
+            let full = "";
+            while (true) {
+              const { value, done } = await reader.read();
+              if (done) break;
+              buf += decoder.decode(value, { stream: true });
+              const lines = buf.split("\n");
+              buf = lines.pop() || "";
+              for (const line of lines) {
+                const tr = line.trim();
+                if (!tr.startsWith("data:")) continue;
+                const dataStr = tr.slice(5).trim();
+                if (!dataStr || dataStr === "[DONE]") continue;
+                try {
+                  const json = JSON.parse(dataStr);
+                  const chunk = json.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") || "";
+                  if (chunk) {
+                    full += chunk;
+                    onChunk(full);
+                  }
+                } catch (_) {}
+              }
+            }
+            if (full) return full;
+          }
+        } catch (err) {
+          if (err.name === "AbortError") throw err;
+          if (err.status === 400 || err.status === 403 || err.status === 404 || err.status === 429) {
+            throw err;
+          }
+        }
+
+        // Fallback: Non-streaming generateContent
+        const fallbackUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const res = await fetch(fallbackUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body,
+          signal
+        });
+        if (!res.ok) {
+          let msg = "";
+          try { const j = await res.json(); msg = j.error?.message || ""; } catch (_) {}
+          const e = new Error(friendlyApiError(res.status, msg));
+          e.status = res.status;
+          throw e;
+        }
+        const json = await res.json();
+        const text = json.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") || "";
+        if (!text) throw new Error("AIからの応答が空でした。");
+        onChunk(text);
+        return text;
+      }
+
+      async function runModelWithAutoFallback(prompt, onChunk, signal) {
+        const key = getApiKey();
+        if (!key) {
+          el.apiDrawer.classList.remove("hidden");
+          el.apiKeyInput.focus();
+          throw new Error("Gemini APIキーが未設定です。上部の「AI接続設定」からキーを保存してください。");
+        }
+
+        const mode = el.modelModeSelect.value;
+        if (mode === "custom") {
+          const m = (el.customModelInput.value || "").trim() || "gemini-3.8-flash";
+          return await streamGemini(m, key, prompt, onChunk, signal);
+        }
+        if (mode !== "auto") {
+          return await streamGemini(mode, key, prompt, onChunk, signal);
+        }
+
+        // Auto mode: gemini-3.8-flash -> gemini-3.5-flash-lite
+        try {
+          return await streamGemini("gemini-3.8-flash", key, prompt, onChunk, signal);
+        } catch (err) {
+          if (err.name === "AbortError") throw err;
+          if (err.status === 429 || err.status === 404 || err.status === 503) {
+            toast("3.8-flashの制限/混雑を検知 → 高速な gemini-3.5-flash-lite へ自動切替します", "info");
+            return await streamGemini("gemini-3.5-flash-lite", key, prompt, onChunk, signal);
+          }
+          throw err;
+        }
+      }
+
+      function buildPrompt(stepNum) {
+        const sid = (el.studentIdInput.value || "").trim() || "S-UNKNOWN";
+        const memo = (el.studentMemoInput.value || "").trim();
+        const school = maskPersonalMemo(el.targetSchoolInput.value || "未入力【要確認】", memo, sid);
+        const deadline = el.deadlineInput.value || "2027-06-30";
+        const eiken = maskPersonalMemo(el.eikenInfoInput.value || "【未収集】", memo, sid);
+        const hearing = maskPersonalMemo(el.hearingText.value || "（未入力）", memo, sid);
+        const extra = maskPersonalMemo(el.extraText.value || "（なし）", memo, sid);
+        const log = maskPersonalMemo(el.logText.value || "（未入力）", memo, sid);
+        const f = getFacts();
+
+        const rec = state.students.find((s) => s.id === sid);
+        const prevStep2 = rec?.step2Out ? maskPersonalMemo(rec.step2Out.slice(0, 2200), memo, sid) : "（初回作成）";
+
+        const header = `【生徒カルテ（氏名は完全マスク済み）】
+- 生徒ID: ${sid}
+- 志望校: ${school}
+- 期限: ${deadline}（受験可能旬: ${f.xunList.slice(0, 12).join(", ")}）
+- 基準線: ${eiken}
+- 現在スコア: ${f.curOA !== null ? `OA ${f.curOA.toFixed(1)}` : "未受験/一部未入力"}（L:${f.curL ?? "-"} / R:${f.curR ?? "-"} / W:${f.curW ?? "-"} / S:${f.curS ?? "-"}）
+- 目標OA: ${f.targetOA.toFixed(1)}
+- 技能別目標バンド配分: L:${f.tgtL.toFixed(1)} / R:${f.tgtR.toFixed(1)} / W:${f.tgtW.toFixed(1)} / S:${f.tgtS.toFixed(1)}（平均丸め検算OA: ${f.tgtOA.toFixed(1)}）
+- Reading 40問パート別目標正答数: 合計${f.rAlloc.total}問目安 [${f.rAlloc.row.min}-${f.rAlloc.row.max}]（P1:${f.rAlloc.p1}/13, P2:${f.rAlloc.p2}/13, P3:${f.rAlloc.p3}/14）
+- Listening 40問パート別目標正答数: 合計${f.lAlloc.total}問目安 [${f.lAlloc.row.min}-${f.lAlloc.row.max}]（S1:${f.lAlloc.s1}/10, S2:${f.lAlloc.s2}/10, S3:${f.lAlloc.s3}/10, S4:${f.lAlloc.s4}/10）
+- 重点技能分岐: ${f.route}${f.lsHeavy ? "（※L・S先行型リスクあり：筆記試験R・W要注意）" : ""}
+
+【初回ヒアリング（A〜G）】
+${hearing}
+
+【追加回答・補足】
+${extra}`;
+
+        if (stepNum === 1) {
+          return `${header}
+
+【出力モード：Step 1 不足情報の特定・追加質問】
+以下の見出し構成で出力してください：
+# 【Step 1】不足情報分析 ＆ 追加質問シート（生徒ID: ${sid}）
+## 1. エスカレーション確認
+## 2. 事実と主観の分離
+## 3. 技能別目標ギャップと仮判定（根拠・確信度・ペルソナ7タイプ推測）
+## 4. 追加質問リスト（最大7問・意図と深掘り付き）
+## 5. 承認から入るLINE質問文`;
+        }
+
+        if (stepNum === 2) {
+          return `${header}
+
+【出力モード：Step 2 初回戦略・処方台帳・生徒資料（必ず2部構成）】
+--- で区切って第1部と第2部を出力してください。公式教材URLリンクは必ず維持し、必要合計点という表現は絶対に使わないでください。
+
+# 【第1部：講師用メモ】戦略設計・処方台帳（生徒ID: ${sid}）
+## 1. 目標ギャップ・パート別目標正答数表
+## 2. 構造診断（根拠・確信度・ペルソナ・L・S先行リスク）
+## 3. 受験マイルストーン検算表（旬リストから最低3回指定し、技能別目標の平均丸めOAを検算）
+## 4. 処方台帳（7列Markdownテーブル：ID | 技能 | タスク | 量・頻度 | 証拠 | 期限 | 状態）
+## 5. 次回確認事項・公式要項などの【要確認】点
+
+---
+
+# 【第2部：生徒向け資料】IELTS目標達成ロードマップ（生徒ID: ${sid}）
+## 1. 目標と現在地（技能別目標バンド・40問パート別正答数）
+## 2. 受験マイルストーン
+## 3. 技能別学習法＆公式教材（URLリンク必須）
+## 4. 1週間の進め方と生活テコ入れ
+## 5. 日割り作成依頼＆LINE報告ルール
+## 6. 先生からの一言（第9章5段構成：承認→確信→改善→自走と伴走→覚悟）`;
+        }
+
+        return `${header}
+
+【前回の処方台帳・戦略（抜粋）】
+${prevStep2}
+
+【今回の実行ログ・成果物・新スコア（H）】
+${log}
+
+【出力モード：Step 3 2回目以降の実行確認・追及フォロー】
+以下の構成で出力してください：
+# 【Step 3】実行確認・追及フォローシート（生徒ID: ${sid}）
+## 1. エスカレーション判定
+## 2. 項目別実行度テーブル（Markdownテーブル：項目 | 実行度[実行済/一部/未/証拠なし] | 根拠・証拠）
+## 3. 曖昧サイン・不一致検知
+## 4. 追及質問（「前回◯◯と言ったと思うけど、どのぐらい徹底できた？」形式）
+## 5. 原因の見立て
+## 6. マイルストーン見直し
+## 7. 処方台帳の更新案
+## 8. 生徒向けLINE連絡文`;
+      }
+
+      async function handleRunStep(stepNum) {
+        const sid = (el.studentIdInput.value || "").trim();
+        if (!sid) {
+          toast("先に「生徒ID（例: S2026-001）」を入力してください", "error");
+          el.studentIdInput.focus();
+          return;
+        }
+        if (state.abortController) return;
+
+        const btn = stepNum === 1 ? el.runStep1Btn : stepNum === 2 ? el.runStep2Btn : el.runStep3Btn;
+        const origHtml = btn.innerHTML;
+        [el.runStep1Btn, el.runStep2Btn, el.runStep3Btn].forEach((b) => (b.disabled = true));
+        el.stopStreamBtn.classList.remove("hidden");
+        btn.innerHTML = `<div><span class="step-btn-title"><span class="spinner"></span> Step ${stepNum} 生成中（リアルタイム表示）...</span><span class="step-btn-sub">指導暗黙知ルールに基づきストリーミング出力しています</span></div>`;
+
+        el.emptyOutputBox.classList.add("hidden");
+        el.mdOutputArea.classList.remove("hidden");
+        el.outputModeBadge.textContent = `Step ${stepNum} 生成中...`;
+
+        state.abortController = new AbortController();
+        let finalMd = "";
+        try {
+          const prompt = buildPrompt(stepNum);
+          finalMd = await runModelWithAutoFallback(
+            prompt,
+            (partial) => {
+              state.lastMarkdown = partial;
+              el.mdOutputArea.innerHTML = renderMarkdown(partial);
+            },
+            state.abortController.signal
+          );
+
+          state.lastMarkdown = finalMd;
+          state.lastMode = `step${stepNum}`;
+          el.outputModeBadge.textContent = `Step ${stepNum} 完了`;
+          enableExportButtons(true);
+          saveStudent(finalMd, stepNum);
+          toast(`Step ${stepNum} の出力を完了し、カルテに保存しました！`, "success");
+        } catch (err) {
+          if (err.name === "AbortError") {
+            toast("生成を停止しました", "info");
+            el.outputModeBadge.textContent = "停止";
+          } else {
+            toast(err.message || "生成エラーが発生しました", "error");
+            el.outputModeBadge.textContent = "エラー";
+          }
+        } finally {
+          state.abortController = null;
+          btn.innerHTML = origHtml;
+          [el.runStep1Btn, el.runStep2Btn, el.runStep3Btn].forEach((b) => (b.disabled = false));
+          el.stopStreamBtn.classList.add("hidden");
+        }
+      }
+
+      function enableExportButtons(on) {
+        el.copyGdocBtn.disabled = !on;
+        el.copyPlainBtn.disabled = !on;
+        el.downloadMdBtn.disabled = !on;
+      }
+
+      /* ------------------------------------------------------------------
+         Copy (Google Docs Rich HTML / Plain) & Markdown Download
+         ------------------------------------------------------------------ */
+      async function copyRichHtml(html, plain, okMsg) {
+        try {
+          if (navigator.clipboard && window.ClipboardItem) {
+            const wrapped = `<div style="font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;line-height:1.7;color:#0f172a;">${html}</div>`;
+            await navigator.clipboard.write([
+              new ClipboardItem({
+                "text/html": new Blob([wrapped], { type: "text/html" }),
+                "text/plain": new Blob([plain], { type: "text/plain" })
+              })
+            ]);
+            toast(okMsg, "success");
+            return;
+          }
+        } catch (_) {}
+
+        try {
+          const div = document.createElement("div");
+          div.innerHTML = html;
+          div.style.position = "fixed";
+          div.style.left = "-9999px";
+          document.body.appendChild(div);
+          const range = document.createRange();
+          range.selectNodeContents(div);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          document.execCommand("copy");
+          sel.removeAllRanges();
+          div.remove();
+          toast(okMsg, "success");
+        } catch (_) {
+          copyPlain(plain, "プレーンテキストでコピーしました");
+        }
+      }
+
+      async function copyPlain(text, okMsg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            toast(okMsg, "success");
+            return;
+          }
+        } catch (_) {}
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        toast(okMsg, "success");
+      }
+
+      function downloadBlob(content, mime, filename) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      /* ------------------------------------------------------------------
+         Student Storage (`ielts_compass_students_v3`) & History Tabs
+         ------------------------------------------------------------------ */
+      function loadStudents() {
+        try {
+          const raw = localStorage.getItem(STORE_KEY_STUDENTS);
+          state.students = raw ? JSON.parse(raw) : [];
+          if (!Array.isArray(state.students)) state.students = [];
+        } catch (_) {
+          state.students = [];
+        }
+        renderAllViews();
+      }
+
+      function persistStudents() {
+        localStorage.setItem(STORE_KEY_STUDENTS, JSON.stringify(state.students));
+        renderAllViews();
+      }
+
+      function saveStudent(generatedMd = null, stepNum = null) {
+        const id = (el.studentIdInput.value || "").trim();
+        if (!id) {
+          toast("生徒IDを入力してから保存してください", "error");
+          el.studentIdInput.focus();
+          return;
+        }
+        const f = getFacts();
+        const idx = state.students.findIndex((s) => s.id === id);
+        const prev = idx >= 0 ? state.students[idx] : {};
+
+        const step3History = Array.isArray(prev.step3History) ? [...prev.step3History] : [];
+        if (stepNum === 3 && generatedMd) {
+          step3History.unshift({
+            timestamp: new Date().toLocaleString("ja-JP"),
+            logSnippet: (el.logText.value || "").trim().slice(0, 60),
+            output: generatedMd
+          });
+          if (step3History.length > 5) step3History.length = 5;
+        }
+
+        const rec = {
+          id,
+          memo: (el.studentMemoInput.value || "").trim(),
+          targetSchool: (el.targetSchoolInput.value || "").trim(),
+          deadline: el.deadlineInput.value || "2027-06-30",
+          targetOA: f.targetOA,
+          curL: f.curL, curR: f.curR, curW: f.curW, curS: f.curS,
+          tgtL: f.tgtL, tgtR: f.tgtR, tgtW: f.tgtW, tgtS: f.tgtS,
+          eikenInfo: (el.eikenInfoInput.value || "").trim(),
+          hearingText: el.hearingText.value,
+          extraText: el.extraText.value,
+          logText: el.logText.value,
+          step1Out: stepNum === 1 ? generatedMd : (prev.step1Out || ""),
+          step2Out: stepNum === 2 ? generatedMd : (prev.step2Out || ""),
+          step3History,
+          status: el.statusSelect.value || "要確認",
+          updatedAt: new Date().toLocaleString("ja-JP")
+        };
+
+        if (idx >= 0) state.students[idx] = rec;
+        else state.students.unshift(rec);
+        state.currentId = id;
+        persistStudents();
+        renderHistoryBar(rec);
+        if (!generatedMd) toast(`生徒カルテ（${id}）を保存しました`, "success");
+      }
+
+      function renderHistoryBar(rec) {
+        if (!rec) { el.outputHistoryBar.classList.add("hidden"); return; }
+        const items = [];
+        if (rec.step1Out) items.push({ label: "Step 1", content: rec.step1Out, key: "s1" });
+        if (rec.step2Out) items.push({ label: "Step 2（戦略＆資料）", content: rec.step2Out, key: "s2" });
+        (rec.step3History || []).forEach((h, i) => {
+          items.push({ label: `Step 3 #${i + 1} (${h.timestamp.split(" ")[0]})`, content: h.output, key: `s3_${i}` });
+        });
+        if (items.length === 0) {
+          el.outputHistoryBar.classList.add("hidden");
+          return;
+        }
+        el.outputHistoryBar.classList.remove("hidden");
+        el.outputHistoryBar.innerHTML = `<span style="font-size:11px;font-weight:700;color:var(--text-light);margin-right:4px;">履歴:</span>` +
+          items.map((it) => `<button type="button" class="history-pill" data-hist-key="${esc(it.key)}">${esc(it.label)}</button>`).join("");
+        el.outputHistoryBar.querySelectorAll(".history-pill").forEach((btn, i) => {
+          btn.addEventListener("click", () => {
+            el.outputHistoryBar.querySelectorAll(".history-pill").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            state.lastMarkdown = items[i].content;
+            el.emptyOutputBox.classList.add("hidden");
+            el.mdOutputArea.classList.remove("hidden");
+            el.mdOutputArea.innerHTML = renderMarkdown(items[i].content);
+            el.outputModeBadge.textContent = items[i].label;
+            enableExportButtons(true);
+          });
+        });
+      }
+
+      function loadStudentToForm(id) {
+        const rec = state.students.find((s) => s.id === id);
+        if (!rec) return;
+        state.currentId = rec.id;
+        el.studentIdInput.value = rec.id;
+        el.studentMemoInput.value = rec.memo || "";
+        el.targetSchoolInput.value = rec.targetSchool || "";
+        el.deadlineInput.value = rec.deadline || "2027-06-30";
+        el.targetOASelect.value = Number(rec.targetOA || 7.0).toFixed(1);
+        el.statusSelect.value = rec.status || "要確認";
+        el.eikenInfoInput.value = rec.eikenInfo || "";
+        el.curL.value = rec.curL != null ? Number(rec.curL).toFixed(1) : "";
+        el.curR.value = rec.curR != null ? Number(rec.curR).toFixed(1) : "";
+        el.curW.value = rec.curW != null ? Number(rec.curW).toFixed(1) : "";
+        el.curS.value = rec.curS != null ? Number(rec.curS).toFixed(1) : "";
+        el.tgtL.value = rec.tgtL != null ? Number(rec.tgtL).toFixed(1) : "7.0";
+        el.tgtR.value = rec.tgtR != null ? Number(rec.tgtR).toFixed(1) : "7.0";
+        el.tgtW.value = rec.tgtW != null ? Number(rec.tgtW).toFixed(1) : "6.5";
+        el.tgtS.value = rec.tgtS != null ? Number(rec.tgtS).toFixed(1) : "7.0";
+        el.hearingText.value = rec.hearingText || "";
+        el.extraText.value = rec.extraText || "";
+        el.logText.value = rec.logText || "";
+
+        updateDiagnosisUI();
+        renderHistoryBar(rec);
+
+        const latest = rec.step3History?.[0]?.output || rec.step2Out || rec.step1Out || "";
+        if (latest) {
+          state.lastMarkdown = latest;
+          el.emptyOutputBox.classList.add("hidden");
+          el.mdOutputArea.classList.remove("hidden");
+          el.mdOutputArea.innerHTML = renderMarkdown(latest);
+          el.outputModeBadge.textContent = "保存済み出力";
+          enableExportButtons(true);
+        } else {
+          state.lastMarkdown = "";
+          el.emptyOutputBox.classList.remove("hidden");
+          el.mdOutputArea.classList.add("hidden");
+          el.outputModeBadge.textContent = "待機中";
+          enableExportButtons(false);
+        }
+        switchTab("workspace");
+        toast(`カルテ（${rec.id}）を呼び出しました`, "info");
+      }
+
+      function clearFormNew() {
+        state.currentId = "";
+        el.studentIdInput.value = "";
+        el.studentMemoInput.value = "";
+        el.targetSchoolInput.value = "";
+        el.deadlineInput.value = "2027-06-30";
+        el.targetOASelect.value = "7.0";
+        el.statusSelect.value = "要確認";
+        el.eikenInfoInput.value = "";
+        ["curL", "curR", "curW", "curS"].forEach((k) => (el[k].value = ""));
+        el.tgtL.value = "7.0"; el.tgtR.value = "7.0"; el.tgtW.value = "6.5"; el.tgtS.value = "7.0";
+        el.hearingText.value = ""; el.extraText.value = ""; el.logText.value = "";
+        state.lastMarkdown = "";
+        el.emptyOutputBox.classList.remove("hidden");
+        el.mdOutputArea.classList.add("hidden");
+        el.outputHistoryBar.classList.add("hidden");
+        el.outputModeBadge.textContent = "待機中";
+        enableExportButtons(false);
+        updateDiagnosisUI();
+      }
+
+      function renderAllViews() {
+        el.studentCountBadge.textContent = state.students.length;
+        el.studentQuickSelect.innerHTML = `<option value="">カルテ呼出 (${state.students.length}件)...</option>` +
+          state.students.map((s) => `<option value="${esc(s.id)}">${esc(s.id)}${s.memo ? ` (${esc(s.memo)})` : ""}</option>`).join("");
+
+        let achieved = 0, oaSum = 0, oaCnt = 0, alertCnt = 0;
+        state.students.forEach((s) => {
+          const cOA = calcOA(s.curL, s.curR, s.curW, s.curS);
+          const tOA = parseFloat(s.targetOA) || 7.0;
+          if (cOA !== null) {
+            oaSum += cOA; oaCnt++;
+            if (cOA >= tOA) achieved++;
+          }
+          if (s.status === "要注意" || s.status === "要確認" || s.status === "エスカレーション") alertCnt++;
+        });
+        el.kpiTotal.textContent = `${state.students.length}名`;
+        el.kpiAchieved.textContent = `${achieved}名`;
+        el.kpiAvgOA.textContent = oaCnt > 0 ? (oaSum / oaCnt).toFixed(2) : "-";
+        el.kpiAlert.textContent = `${alertCnt}名`;
+
+        const q = (el.dashSearchInput.value || "").trim().toLowerCase();
+        const stFilter = el.dashStatusFilter.value;
+        const list = state.students.filter((s) => {
+          const matchQ = !q || [s.id, s.memo, s.targetSchool].some((v) => String(v || "").toLowerCase().includes(q));
+          const matchSt = !stFilter || s.status === stFilter;
+          return matchQ && matchSt;
+        });
+
+        if (list.length === 0) {
+          el.dashTableBody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:28px;color:var(--text-light);">該当する生徒カルテがありません。</td></tr>`;
+          return;
+        }
+
+        el.dashTableBody.innerHTML = list.map((s) => {
+          const cOA = calcOA(s.curL, s.curR, s.curW, s.curS);
+          const tOA = parseFloat(s.targetOA) || 7.0;
+          const pct = cOA !== null ? Math.min(100, Math.max(10, Math.round((cOA / tOA) * 100))) : 10;
+          const hCnt = Array.isArray(s.step3History) ? s.step3History.length : 0;
+          const stOpts = ["順調", "要注意", "要確認", "エスカレーション"]
+            .map((opt) => `<option value="${opt}"${s.status === opt ? " selected" : ""}>${opt}</option>`).join("");
+          return `<tr>
+            <td><div style="font-weight:800;color:var(--primary);font-family:monospace;">${esc(s.id)}</div><div style="font-size:11px;color:var(--text-muted);">${esc(s.memo || "")}</div></td>
+            <td>${esc(s.targetSchool || "-")}</td>
+            <td style="white-space:nowrap;">${esc(s.deadline || "-")}</td>
+            <td><div style="font-weight:800;">${cOA !== null ? cOA.toFixed(1) : "未"} → <span style="color:var(--teal);">${tOA.toFixed(1)}</span></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div></td>
+            <td><div class="skill-badges"><span class="skill-badge">L:${s.curL ?? "-"}</span><span class="skill-badge">R:${s.curR ?? "-"}</span><span class="skill-badge">W:${s.curW ?? "-"}</span><span class="skill-badge">S:${s.curS ?? "-"}</span></div></td>
+            <td>${hCnt}回</td>
+            <td><select class="select" style="width:130px;padding:3px 6px;font-size:11px;" data-status-id="${esc(s.id)}">${stOpts}</select></td>
+            <td style="font-size:11px;color:var(--text-light);white-space:nowrap;">${esc(s.updatedAt || "-")}</td>
+            <td style="white-space:nowrap;">
+              <button class="btn btn-sm btn-primary" type="button" data-open-id="${esc(s.id)}">開く</button>
+              <button class="btn btn-sm btn-danger-outline" type="button" data-del-id="${esc(s.id)}">削除</button>
+            </td>
+          </tr>`;
+        }).join("");
+      }
+
+      /* ------------------------------------------------------------------
+         Distributable Clean HTML Export
+         ------------------------------------------------------------------ */
+      function exportSharedHtml(includeKey) {
+        const clone = document.documentElement.cloneNode(true);
+        const metaKey = clone.querySelector("#ic-embedded-key");
+        if (metaKey) metaKey.setAttribute("content", includeKey ? getApiKey() : "");
+
+        ["studentIdInput", "studentMemoInput", "targetSchoolInput", "eikenInfoInput", "hearingText", "extraText", "logText", "apiKeyInput"].forEach((id) => {
+          const n = clone.querySelector("#" + id);
+          if (n) { n.value = ""; n.textContent = ""; n.removeAttribute("value"); }
+        });
+        const out = clone.querySelector("#mdOutputArea");
+        if (out) { out.innerHTML = ""; out.classList.add("hidden"); }
+        const emp = clone.querySelector("#emptyOutputBox");
+        if (emp) emp.classList.remove("hidden");
+        const bar = clone.querySelector("#outputHistoryBar");
+        if (bar) { bar.innerHTML = ""; bar.classList.add("hidden"); }
+        const tb = clone.querySelector("#dashTableBody");
+        if (tb) tb.innerHTML = "";
+
+        const htmlStr = "<!DOCTYPE html>\n" + clone.outerHTML;
+        downloadBlob(htmlStr, "text/html;charset=utf-8", `IELTS_Compass_Shared_${formatYMD()}.html`);
+        el.shareModal.classList.add("hidden");
+        toast(includeKey ? "APIキー付き・生徒データ空の配布用HTMLを保存しました" : "クリーンな公開用HTML（キー・生徒データ空）を保存しました", "success");
+      }
+
+      function switchTab(tab) {
+        const isWs = tab === "workspace";
+        el.tabWorkspaceBtn.classList.toggle("active", isWs);
+        el.tabDashboardBtn.classList.toggle("active", !isWs);
+        el.workspaceView.classList.toggle("hidden", !isWs);
+        el.dashboardView.classList.toggle("hidden", isWs);
+        if (!isWs) renderAllViews();
+      }
+
+      function loadSample() {
+        const s = SAMPLE_STUDENT;
+        el.studentIdInput.value = s.id;
+        el.studentMemoInput.value = s.memo;
+        el.targetSchoolInput.value = s.targetSchool;
+        el.deadlineInput.value = s.deadline;
+        el.targetOASelect.value = s.targetOA;
+        el.statusSelect.value = s.status;
+        el.eikenInfoInput.value = s.eikenInfo;
+        el.curL.value = s.curL; el.curR.value = s.curR; el.curW.value = s.curW; el.curS.value = s.curS;
+        el.tgtL.value = s.tgtL; el.tgtR.value = s.tgtR; el.tgtW.value = s.tgtW; el.tgtS.value = s.tgtS;
+        el.hearingText.value = s.hearingText;
+        el.extraText.value = s.extraText;
+        el.logText.value = s.logText;
+        updateDiagnosisUI();
+
+        state.lastMarkdown = s.step2Out;
+        state.lastMode = "step2";
+        el.emptyOutputBox.classList.add("hidden");
+        el.mdOutputArea.classList.remove("hidden");
+        el.mdOutputArea.innerHTML = renderMarkdown(s.step2Out);
+        el.outputModeBadge.textContent = "サンプル出力（Step 2：2部構成）";
+        enableExportButtons(true);
+        saveStudent(s.step2Out, 2);
+        toast("早稲田SILS志望のサンプル生徒データを読み込みました！", "success");
+      }
+
+      /* ------------------------------------------------------------------
+         Initialization
+         ------------------------------------------------------------------ */
+      function initSelectOptions() {
+        document.querySelectorAll(".band-sel").forEach((sel) => {
+          const isCur = sel.id.startsWith("cur");
+          sel.innerHTML = isCur ? `<option value="">未</option>` : "";
+          for (let v = 3.0; v <= 9.0; v += 0.5) {
+            sel.innerHTML += `<option value="${v.toFixed(1)}">${v.toFixed(1)}</option>`;
+          }
+        });
+        el.tgtL.value = "7.0"; el.tgtR.value = "7.0"; el.tgtW.value = "6.5"; el.tgtS.value = "7.0";
+
+        // Build full 40Q reference table
+        el.refTableWrap.innerHTML = `<table class="ref-table"><thead><tr><th>Band</th><th>正答数 / 40問</th><th>Band</th><th>正答数 / 40問</th></tr></thead><tbody>` +
+          Array.from({ length: 8 }).map((_, i) => {
+            const a = RAW_TABLE[i];
+            const b = RAW_TABLE[i + 8];
+            const fmt = (r) => r ? `<td><strong>${r.band.toFixed(1)}</strong></td><td>${r.min === r.max ? r.min : `${r.min}-${r.max}`}</td>` : `<td></td><td></td>`;
+            return `<tr>${fmt(a)}${fmt(b)}</tr>`;
+          }).join("") + `</tbody></table>`;
+      }
+
+      function initApiAndUrlParams() {
+        // 1. Check ?key= URL parameter
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const urlKey = (params.get("key") || "").trim();
+          if (urlKey) {
+            localStorage.setItem(STORE_KEY_API, urlKey);
+            params.delete("key");
+            const qs = params.toString();
+            window.history.replaceState({}, document.title, window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
+            toast("APIキーを自動設定し、URLから安全に消去しました", "success");
+          }
+        } catch (_) {}
+
+        // 2. Fallback to embedded meta key if localStorage is empty
+        if (!getApiKey()) {
+          const metaVal = (document.getElementById("ic-embedded-key")?.getAttribute("content") || "").trim();
+          if (metaVal) localStorage.setItem(STORE_KEY_API, metaVal);
+        }
+
+        const k = getApiKey();
+        el.apiKeyInput.value = k;
+        el.apiStatusDot.classList.toggle("connected", Boolean(k));
+        el.apiDrawer.classList.toggle("hidden", Boolean(k));
+
+        const mode = localStorage.getItem(STORE_KEY_MODEL) || "auto";
+        el.modelModeSelect.value = mode;
+        el.customModelInput.classList.toggle("hidden", mode !== "custom");
+        el.customModelInput.value = localStorage.getItem(STORE_KEY_CUSTOM_MODEL) || "";
+      }
+
+      function bindEvents() {
+        el.tabWorkspaceBtn.addEventListener("click", () => switchTab("workspace"));
+        el.tabDashboardBtn.addEventListener("click", () => switchTab("dashboard"));
+        el.toggleThemeBtn.addEventListener("click", () => {
+          const dark = document.documentElement.classList.toggle("dark");
+          localStorage.setItem(STORE_KEY_THEME, dark ? "dark" : "light");
+        });
+        el.toggleApiDrawerBtn.addEventListener("click", () => el.apiDrawer.classList.toggle("hidden"));
+        el.toggleKeyVisBtn.addEventListener("click", () => {
+          const isPw = el.apiKeyInput.type === "password";
+          el.apiKeyInput.type = isPw ? "text" : "password";
+          el.toggleKeyVisBtn.textContent = isPw ? "🙈 隠す" : "👁 表示";
+        });
+        el.modelModeSelect.addEventListener("change", () => {
+          el.customModelInput.classList.toggle("hidden", el.modelModeSelect.value !== "custom");
+        });
+        el.saveApiBtn.addEventListener("click", () => {
+          const k = (el.apiKeyInput.value || "").trim();
+          if (!k) { toast("APIキーを入力してください", "error"); return; }
+          localStorage.setItem(STORE_KEY_API, k);
+          localStorage.setItem(STORE_KEY_MODEL, el.modelModeSelect.value);
+          localStorage.setItem(STORE_KEY_CUSTOM_MODEL, (el.customModelInput.value || "").trim());
+          el.apiStatusDot.classList.add("connected");
+          el.apiDrawer.classList.add("hidden");
+          toast("AI接続設定を保存しました", "success");
+        });
+        el.testApiBtn.addEventListener("click", async () => {
+          const k = (el.apiKeyInput.value || "").trim();
+          if (!k) { toast("先にAPIキーを入力してください", "error"); return; }
+          localStorage.setItem(STORE_KEY_API, k);
+          el.testApiBtn.disabled = true;
+          el.testApiBtn.textContent = "確認中...";
+          try {
+            let reply = "";
+            await runModelWithAutoFallback("接続テストです。「OK」と1語だけ返してください。", (p) => (reply = p));
+            el.apiStatusDot.classList.add("connected");
+            toast(`接続テスト成功！応答: ${reply.slice(0, 30)}`, "success");
+          } catch (err) {
+            toast(err.message, "error");
+          } finally {
+            el.testApiBtn.disabled = false;
+            el.testApiBtn.textContent = "接続テスト";
+          }
+        });
+        el.copyPresetUrlBtn.addEventListener("click", () => {
+          const k = getApiKey();
+          if (!k) { toast("先にAPIキーを保存してください", "error"); return; }
+          if (window.location.protocol === "file:") {
+            toast("file:// で開いているため、GitHub Pages等でURL公開後にこのボタンを使ってください", "info");
+            return;
+          }
+          const base = window.location.origin + window.location.pathname;
+          copyPlain(`${base}?key=${encodeURIComponent(k)}`, "初期設定済みURLをコピーしました（内部講師のみ共有）");
+        });
+
+        // Score & Target listeners
+        el.targetSchoolInput.addEventListener("input", updateDiagnosisUI);
+        el.deadlineInput.addEventListener("change", updateDiagnosisUI);
+        el.targetOASelect.addEventListener("change", autoDesignTargets);
+        el.setSils75Btn.addEventListener("click", () => { el.targetOASelect.value = "7.5"; autoDesignTargets(); });
+        el.autoCalcTgtBtn.addEventListener("click", autoDesignTargets);
+        ["curL", "curR", "curW", "curS", "tgtL", "tgtR", "tgtW", "tgtS"].forEach((id) => {
+          el[id].addEventListener("change", updateDiagnosisUI);
+        });
+        el.toggleRefTableBtn.addEventListener("click", () => el.refTableWrap.classList.toggle("hidden"));
+
+        // Student CRUD
+        el.saveStudentBtn.addEventListener("click", () => saveStudent());
+        el.newStudentBtn.addEventListener("click", clearFormNew);
+        el.deleteCurrentBtn.addEventListener("click", async () => {
+          const id = (el.studentIdInput.value || "").trim();
+          if (!id || !state.students.some((s) => s.id === id)) { toast("削除する保存済みカルテがありません", "info"); return; }
+          const ok = await confirmDialog("カルテ削除の確認", `生徒ID「${id}」のカルテを削除しますか？この操作は元に戻せません。`);
+          if (!ok) return;
+          state.students = state.students.filter((s) => s.id !== id);
+          persistStudents();
+          clearFormNew();
+          toast(`カルテ（${id}）を削除しました`, "info");
+        });
+        el.studentQuickSelect.addEventListener("change", () => {
+          if (el.studentQuickSelect.value) loadStudentToForm(el.studentQuickSelect.value);
+        });
+
+        // Templates
+        el.tplPreviewBox.textContent = TPL[state.activeTpl];
+        document.querySelectorAll(".tpl-tab").forEach((tab) => {
+          tab.addEventListener("click", () => {
+            document.querySelectorAll(".tpl-tab").forEach((t) => t.classList.remove("active"));
+            tab.classList.add("active");
+            state.activeTpl = tab.getAttribute("data-tpl");
+            el.tplPreviewBox.textContent = TPL[state.activeTpl];
+          });
+        });
+        el.copyTplBtn.addEventListener("click", () => copyPlain(TPL[state.activeTpl], "LINEテンプレートをコピーしました"));
+
+        // AI Generation
+        el.runStep1Btn.addEventListener("click", () => handleRunStep(1));
+        el.runStep2Btn.addEventListener("click", () => handleRunStep(2));
+        el.runStep3Btn.addEventListener("click", () => handleRunStep(3));
+        el.stopStreamBtn.addEventListener("click", () => { if (state.abortController) state.abortController.abort(); });
+
+        // Output Copy & Download
+        el.copyGdocBtn.addEventListener("click", () => {
+          copyRichHtml(el.mdOutputArea.innerHTML, state.lastMarkdown, "Googleドキュメント用の書式付きでコピーしました");
+        });
+        el.copyPlainBtn.addEventListener("click", () => copyPlain(state.lastMarkdown, "プレーンテキストでコピーしました"));
+        el.downloadMdBtn.addEventListener("click", () => {
+          const sid = (el.studentIdInput.value || "student").trim().replace(/[^a-zA-Z0-9_-]/g, "_");
+          downloadBlob(state.lastMarkdown, "text/markdown;charset=utf-8", `${sid}_${formatYMD()}.md`);
+          toast(`${sid}_${formatYMD()}.md を保存しました`, "success");
+        });
+
+        // Samples
+        el.loadSampleBtn.addEventListener("click", loadSample);
+        el.emptySampleBtn.addEventListener("click", loadSample);
+
+        // Share Modal
+        el.openShareModalBtn.addEventListener("click", () => {
+          el.shareIncludeKeyChk.checked = false;
+          el.shareModal.classList.remove("hidden");
+        });
+        el.shareCancelBtn.addEventListener("click", () => el.shareModal.classList.add("hidden"));
+        el.shareExportConfirmBtn.addEventListener("click", () => exportSharedHtml(el.shareIncludeKeyChk.checked));
+
+        // Dashboard Search / Filter / Actions
+        el.dashSearchInput.addEventListener("input", renderAllViews);
+        el.dashStatusFilter.addEventListener("change", renderAllViews);
+        el.dashTableBody.addEventListener("change", (e) => {
+          const sel = e.target.closest("[data-status-id]");
+          if (!sel) return;
+          const sid = sel.getAttribute("data-status-id");
+          const rec = state.students.find((s) => s.id === sid);
+          if (rec) {
+            rec.status = sel.value;
+            rec.updatedAt = new Date().toLocaleString("ja-JP");
+            persistStudents();
+            toast(`${sid} のステータスを「${sel.value}」に更新しました`, "info");
+          }
+        });
+        el.dashTableBody.addEventListener("click", async (e) => {
+          const openBtn = e.target.closest("[data-open-id]");
+          if (openBtn) { loadStudentToForm(openBtn.getAttribute("data-open-id")); return; }
+          const delBtn = e.target.closest("[data-del-id]");
+          if (delBtn) {
+            const sid = delBtn.getAttribute("data-del-id");
+            const ok = await confirmDialog("カルテ削除", `生徒ID「${sid}」を削除しますか？`);
+            if (ok) {
+              state.students = state.students.filter((s) => s.id !== sid);
+              persistStudents();
+              toast(`${sid} を削除しました`, "info");
+            }
+          }
+        });
+
+        // JSON Backup / Restore & BOM CSV Export
+        el.exportJsonBtn.addEventListener("click", () => {
+          downloadBlob(JSON.stringify(state.students, null, 2), "application/json;charset=utf-8", `IELTS_Compass_Backup_${formatYMD()}.json`);
+          toast("全生徒データをJSONでバックアップ保存しました", "success");
+        });
+        el.importJsonBtn.addEventListener("click", () => el.importJsonFile.click());
+        el.importJsonFile.addEventListener("change", (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result));
+              if (!Array.isArray(parsed)) throw new Error("配列形式のJSONではありません");
+              state.pendingImportData = parsed;
+              el.importModalDesc.textContent = `JSON内に ${parsed.length}件 の生徒カルテが見つかりました。現在のデータとどのように復元しますか？`;
+              el.importModal.classList.remove("hidden");
+            } catch (err) {
+              toast("JSON読込失敗: " + err.message, "error");
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = "";
+        });
+        el.importCancelBtn.addEventListener("click", () => { state.pendingImportData = null; el.importModal.classList.add("hidden"); });
+        el.importOverwriteBtn.addEventListener("click", () => {
+          if (!state.pendingImportData) return;
+          state.students = state.pendingImportData;
+          state.pendingImportData = null;
+          el.importModal.classList.add("hidden");
+          persistStudents();
+          toast(`${state.students.length}件で上書き復元しました`, "success");
+        });
+        el.importMergeBtn.addEventListener("click", () => {
+          if (!state.pendingImportData) return;
+          const map = new Map(state.students.map((s) => [s.id, s]));
+          state.pendingImportData.forEach((s) => { if (s && s.id) map.set(s.id, s); });
+          state.students = Array.from(map.values());
+          state.pendingImportData = null;
+          el.importModal.classList.add("hidden");
+          persistStudents();
+          toast(`データを統合復元しました（合計 ${state.students.length}件）`, "success");
+        });
+        el.exportCsvBtn.addEventListener("click", () => {
+          const headers = ["生徒ID", "表示名メモ", "志望校", "期限", "現在OA", "目標OA", "現在L", "現在R", "現在W", "現在S", "目標L", "目標R", "目標W", "目標S", "ステータス", "Step3履歴数", "更新日時"];
+          const rows = state.students.map((s) => {
+            const cOA = calcOA(s.curL, s.curR, s.curW, s.curS);
+            return [
+              s.id, s.memo || "", s.targetSchool || "", s.deadline || "",
+              cOA !== null ? cOA.toFixed(1) : "", s.targetOA || "",
+              s.curL ?? "", s.curR ?? "", s.curW ?? "", s.curS ?? "",
+              s.tgtL ?? "", s.tgtR ?? "", s.tgtW ?? "", s.tgtS ?? "",
+              s.status || "", Array.isArray(s.step3History) ? s.step3History.length : 0, s.updatedAt || ""
+            ].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",");
+          });
+          downloadBlob("\uFEFF" + [headers.join(","), ...rows].join("\r\n"), "text/csv;charset=utf-8", `IELTS_Compass_Students_${formatYMD()}.csv`);
+          toast("UTF-8 BOM付きCSVを書き出しました", "success");
+        });
+      }
+
+      // Bootstrap
+      if (localStorage.getItem(STORE_KEY_THEME) === "dark") document.documentElement.classList.add("dark");
+      initSelectOptions();
+      initApiAndUrlParams();
+      loadStudents();
+      updateDiagnosisUI();
+      bindEvents();
+    })();
+  </script>
+</body>
+</html>
